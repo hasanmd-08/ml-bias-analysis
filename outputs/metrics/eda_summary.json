@@ -1,0 +1,2224 @@
+{
+  "metadata": {
+    "stage": "S04.4.5",
+    "task": "MIN-TASK-004",
+    "partition": "train",
+    "algorithm_version": "2.1",
+    "report_version": 1
+  },
+  "input_fingerprints": {
+    "configs/config.json": {
+      "sha256": "fdd02a2c6d7fee92b51e192cc78bbd14847746341b2cc0ec97d8be4fd9f99e86",
+      "bytes": 7145
+    },
+    "outputs/metrics/data_manifest.json": {
+      "sha256": "2fa17bea7ac1a0218a6d527d6322608e6e9a69754ed62323f89a2d6a9a9013d0",
+      "bytes": 2869
+    },
+    "src/data_loader.py": {
+      "sha256": "809609fe6b49347d61616abdf1b2c3dd9e238efd2e9652aa94e2efb9a597b0f8",
+      "bytes": 73372
+    },
+    "src/splitter.py": {
+      "sha256": "d73839ce6d0394b39d0b1afdb1f44feaecab70c4f7b98ca02a1b9f1ece4624f9",
+      "bytes": 8279
+    },
+    "src/split_persistence.py": {
+      "sha256": "bacaf34d22e034d701b30d68593f952dbef3b1415ccb469f808a2b96ec111f34",
+      "bytes": 9184
+    },
+    "src/splitter_v21.py": {
+      "sha256": "dded9294fe565b8e033045233d5b3e3d589febc2bb7f03571af527943f2501a3",
+      "bytes": 10563
+    },
+    "src/split_persistence_v21.py": {
+      "sha256": "7adb1db6c525eb5319ad4a6ff81d777cd0d25a0fbba055280a278c308c0c2135",
+      "bytes": 8036
+    },
+    "data/processed/train.csv": {
+      "sha256": "78a0d54684ab204f6b28627d3f03de3b00a01a2f982bb79c1b922ea237689c44",
+      "bytes": 4335954
+    },
+    "outputs/metrics/split_summary.json": {
+      "sha256": "dd4bb7480d74c170f9a4e2f30146488490eef9665bd3efc761bd351d45527164",
+      "bytes": 12348
+    },
+    "src/eda.py": {
+      "sha256": "1328e5cc94dc3cd64f98a262b1012a3d2a835d2c05e52e76a49d0df7039a269e",
+      "bytes": 26775
+    }
+  },
+  "methodology": {
+    "sample": "Frozen training observations only; unweighted observed sample.",
+    "target": "income=1 is the observed label >50K; not a predicted outcome.",
+    "percentages": "0-100; rates and associations use 0-1 except signed correlations.",
+    "numerical_target": "Point-biserial correlation (Pearson correlation with binary label).",
+    "categorical_association": "Bias-corrected Cramer V; uncorrected Pearson chi-square statistic.",
+    "numerical_sensitive": "Correlation ratio eta (between-group sum of squares / total, square root).",
+    "missingness": "Explicit category for categorical association; pairwise complete numerical values.",
+    "outliers": "Strictly outside Q1-1.5*IQR or Q3+1.5*IQR; descriptive only.",
+    "support": {
+      "minimum_total": 30,
+      "minimum_positive": 10,
+      "minimum_negative": 10
+    },
+    "plot_top_categories": 10,
+    "dpi": 150,
+    "interpretation": "Descriptive associations and observed label disparities, not causal effects or model fairness."
+  },
+  "dataset_structure": {
+    "records": 31259,
+    "columns": 18,
+    "fields": {
+      "record_id": {
+        "dtype": "object",
+        "role": "provenance"
+      },
+      "source_file": {
+        "dtype": "object",
+        "role": "provenance"
+      },
+      "source_row_number": {
+        "dtype": "int64",
+        "role": "provenance"
+      },
+      "age": {
+        "dtype": "int64",
+        "role": "numerical_predictor"
+      },
+      "workclass": {
+        "dtype": "string",
+        "role": "categorical_predictor"
+      },
+      "fnlwgt": {
+        "dtype": "int64",
+        "role": "excluded_predictor"
+      },
+      "education": {
+        "dtype": "string",
+        "role": "categorical_predictor"
+      },
+      "education-num": {
+        "dtype": "int64",
+        "role": "excluded_predictor"
+      },
+      "marital-status": {
+        "dtype": "string",
+        "role": "categorical_predictor"
+      },
+      "occupation": {
+        "dtype": "string",
+        "role": "categorical_predictor"
+      },
+      "relationship": {
+        "dtype": "string",
+        "role": "categorical_predictor"
+      },
+      "race": {
+        "dtype": "string",
+        "role": "sensitive_attribute"
+      },
+      "sex": {
+        "dtype": "string",
+        "role": "sensitive_attribute"
+      },
+      "capital-gain": {
+        "dtype": "int64",
+        "role": "numerical_predictor"
+      },
+      "capital-loss": {
+        "dtype": "int64",
+        "role": "numerical_predictor"
+      },
+      "hours-per-week": {
+        "dtype": "int64",
+        "role": "numerical_predictor"
+      },
+      "native-country": {
+        "dtype": "string",
+        "role": "categorical_predictor"
+      },
+      "income": {
+        "dtype": "int8",
+        "role": "target"
+      }
+    },
+    "unique_record_ids": 31259,
+    "model_predictors": [
+      "age",
+      "workclass",
+      "education",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week",
+      "native-country"
+    ]
+  },
+  "missing_values": {
+    "columns": {
+      "record_id": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "source_file": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "source_row_number": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "age": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "workclass": {
+        "count": 1826,
+        "pct": 5.84151764291884
+      },
+      "fnlwgt": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "education": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "education-num": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "marital-status": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "occupation": {
+        "count": 1833,
+        "pct": 5.86391119357625
+      },
+      "relationship": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "race": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "sex": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "capital-gain": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "capital-loss": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "hours-per-week": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "native-country": {
+        "count": 551,
+        "pct": 1.7626923446047538
+      },
+      "income": {
+        "count": 0,
+        "pct": 0.0
+      }
+    },
+    "records_with_missing": 2355,
+    "records_with_missing_pct": 7.5338302568860165,
+    "patterns": {
+      "<Complete>": 28904,
+      "native-country": 522,
+      "occupation": 7,
+      "workclass|occupation": 1797,
+      "workclass|occupation|native-country": 29
+    },
+    "by_sensitive_group": {
+      "workclass": {
+        "sex": {
+          "Female": {
+            "records": 10363,
+            "missing": 859,
+            "missing_pct": 8.289105471388593
+          },
+          "Male": {
+            "records": 20896,
+            "missing": 967,
+            "missing_pct": 4.627679938744257
+          }
+        },
+        "race": {
+          "Amer-Indian-Eskimo": {
+            "records": 300,
+            "missing": 24,
+            "missing_pct": 8.0
+          },
+          "Asian-Pac-Islander": {
+            "records": 973,
+            "missing": 53,
+            "missing_pct": 5.447070914696814
+          },
+          "Black": {
+            "records": 2999,
+            "missing": 211,
+            "missing_pct": 7.03567855951984
+          },
+          "Other": {
+            "records": 260,
+            "missing": 22,
+            "missing_pct": 8.461538461538462
+          },
+          "White": {
+            "records": 26727,
+            "missing": 1516,
+            "missing_pct": 5.672166722789688
+          }
+        }
+      },
+      "occupation": {
+        "sex": {
+          "Female": {
+            "records": 10363,
+            "missing": 862,
+            "missing_pct": 8.318054617388787
+          },
+          "Male": {
+            "records": 20896,
+            "missing": 971,
+            "missing_pct": 4.646822358346095
+          }
+        },
+        "race": {
+          "Amer-Indian-Eskimo": {
+            "records": 300,
+            "missing": 24,
+            "missing_pct": 8.0
+          },
+          "Asian-Pac-Islander": {
+            "records": 973,
+            "missing": 53,
+            "missing_pct": 5.447070914696814
+          },
+          "Black": {
+            "records": 2999,
+            "missing": 214,
+            "missing_pct": 7.135711903967989
+          },
+          "Other": {
+            "records": 260,
+            "missing": 22,
+            "missing_pct": 8.461538461538462
+          },
+          "White": {
+            "records": 26727,
+            "missing": 1520,
+            "missing_pct": 5.6871328618999515
+          }
+        }
+      },
+      "native-country": {
+        "sex": {
+          "Female": {
+            "records": 10363,
+            "missing": 160,
+            "missing_pct": 1.5439544533436265
+          },
+          "Male": {
+            "records": 20896,
+            "missing": 391,
+            "missing_pct": 1.8711715160796325
+          }
+        },
+        "race": {
+          "Amer-Indian-Eskimo": {
+            "records": 300,
+            "missing": 0,
+            "missing_pct": 0.0
+          },
+          "Asian-Pac-Islander": {
+            "records": 973,
+            "missing": 79,
+            "missing_pct": 8.119218910585817
+          },
+          "Black": {
+            "records": 2999,
+            "missing": 80,
+            "missing_pct": 2.66755585195065
+          },
+          "Other": {
+            "records": 260,
+            "missing": 18,
+            "missing_pct": 6.923076923076923
+          },
+          "White": {
+            "records": 26727,
+            "missing": 374,
+            "missing_pct": 1.3993340068095932
+          }
+        }
+      }
+    }
+  },
+  "target_distribution": {
+    "records": 31259,
+    "negative": 23779,
+    "positive": 7480,
+    "positive_rate": 0.23929108416775968,
+    "low_support": false,
+    "negative_pct": 76.07089158322403,
+    "positive_pct": 23.929108416775968,
+    "imbalance_ratio": 3.179010695187166
+  },
+  "sensitive_distributions": {
+    "sex": {
+      "Female": {
+        "records": 10363,
+        "negative": 9231,
+        "positive": 1132,
+        "positive_rate": 0.10923477757406157,
+        "low_support": false,
+        "representation_pct": 33.152052208963816
+      },
+      "Male": {
+        "records": 20896,
+        "negative": 14548,
+        "positive": 6348,
+        "positive_rate": 0.30379019908116384,
+        "low_support": false,
+        "representation_pct": 66.84794779103618
+      }
+    },
+    "race": {
+      "Amer-Indian-Eskimo": {
+        "records": 300,
+        "negative": 265,
+        "positive": 35,
+        "positive_rate": 0.11666666666666667,
+        "low_support": false,
+        "representation_pct": 0.9597235996033142
+      },
+      "Asian-Pac-Islander": {
+        "records": 973,
+        "negative": 710,
+        "positive": 263,
+        "positive_rate": 0.27029804727646456,
+        "low_support": false,
+        "representation_pct": 3.1127035413800823
+      },
+      "Black": {
+        "records": 2999,
+        "negative": 2637,
+        "positive": 362,
+        "positive_rate": 0.12070690230076692,
+        "low_support": false,
+        "representation_pct": 9.594036917367799
+      },
+      "Other": {
+        "records": 260,
+        "negative": 228,
+        "positive": 32,
+        "positive_rate": 0.12307692307692308,
+        "low_support": false,
+        "representation_pct": 0.831760452989539
+      },
+      "White": {
+        "records": 26727,
+        "negative": 19939,
+        "positive": 6788,
+        "positive_rate": 0.2539753807011636,
+        "low_support": false,
+        "representation_pct": 85.50177548865926
+      }
+    }
+  },
+  "observed_label_disparities": {
+    "sex": {
+      "reference": "Male",
+      "comparison": "Female",
+      "reference_rate": 0.30379019908116384,
+      "comparison_rate": 0.10923477757406157,
+      "signed_difference": -0.19455542150710226,
+      "ratio": 0.3595730800547559,
+      "ratio_status": "defined",
+      "low_support": false
+    },
+    "race": {
+      "reference": "White",
+      "comparison": "Black",
+      "reference_rate": 0.2539753807011636,
+      "comparison_rate": 0.12070690230076692,
+      "signed_difference": -0.13326847840039668,
+      "ratio": 0.4752700910124628,
+      "ratio_status": "defined",
+      "low_support": false
+    }
+  },
+  "numerical_distributions": {
+    "age": {
+      "records": 31259,
+      "valid": 31259,
+      "missing": 0,
+      "zero_count": 0,
+      "zero_pct": 0.0,
+      "mean": 38.53981253399021,
+      "median": 37.0,
+      "std": 13.660529211224349,
+      "min": 17.0,
+      "max": 90.0,
+      "p01": 17.0,
+      "q1": 28.0,
+      "q3": 48.0,
+      "p99": 74.0,
+      "iqr": 20.0,
+      "skewness": 0.5614321817680286,
+      "lower_fence": -2.0,
+      "upper_fence": 78.0,
+      "outlier_count": 125,
+      "outlier_pct": 0.3998848331680476,
+      "iqr_status": "defined"
+    },
+    "capital-gain": {
+      "records": 31259,
+      "valid": 31259,
+      "missing": 0,
+      "zero_count": 28705,
+      "zero_pct": 91.82955308871045,
+      "mean": 1074.0077737611568,
+      "median": 0.0,
+      "std": 7426.755918678477,
+      "min": 0.0,
+      "max": 99999.0,
+      "p01": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "p99": 15024.0,
+      "iqr": 0.0,
+      "skewness": 11.930664327722209,
+      "lower_fence": 0.0,
+      "upper_fence": 0.0,
+      "outlier_count": 2554,
+      "outlier_pct": 8.170446911289549,
+      "iqr_status": "degenerate_zero_iqr",
+      "nonzero_summary": {
+        "records": 2554,
+        "valid": 2554,
+        "missing": 0,
+        "zero_count": 0,
+        "zero_pct": 0.0,
+        "mean": 13145.030931871574,
+        "median": 7298.0,
+        "std": 22728.449508269656,
+        "min": 114.0,
+        "max": 99999.0,
+        "p01": 594.0,
+        "q1": 3464.0,
+        "q3": 13550.0,
+        "p99": 99999.0,
+        "iqr": 10086.0,
+        "skewness": 3.356728172906308,
+        "lower_fence": -11665.0,
+        "upper_fence": 28679.0,
+        "outlier_count": 160,
+        "outlier_pct": 6.264682850430697,
+        "iqr_status": "defined"
+      }
+    },
+    "capital-loss": {
+      "records": 31259,
+      "valid": 31259,
+      "missing": 0,
+      "zero_count": 29767,
+      "zero_pct": 95.22697463130618,
+      "mean": 89.41053776512365,
+      "median": 0.0,
+      "std": 406.6015264175414,
+      "min": 0.0,
+      "max": 4356.0,
+      "p01": 0.0,
+      "q1": 0.0,
+      "q3": 0.0,
+      "p99": 2001.0,
+      "iqr": 0.0,
+      "skewness": 4.493977796731139,
+      "lower_fence": 0.0,
+      "upper_fence": 0.0,
+      "outlier_count": 1492,
+      "outlier_pct": 4.773025368693816,
+      "iqr_status": "degenerate_zero_iqr",
+      "nonzero_summary": {
+        "records": 1492,
+        "valid": 1492,
+        "missing": 0,
+        "zero_count": 0,
+        "zero_pct": 0.0,
+        "mean": 1873.2466487935658,
+        "median": 1887.0,
+        "std": 349.48235480505036,
+        "min": 155.0,
+        "max": 4356.0,
+        "p01": 625.0,
+        "q1": 1672.0,
+        "q3": 1977.0,
+        "p99": 2824.0,
+        "iqr": 305.0,
+        "skewness": 0.3123990595181247,
+        "lower_fence": 1214.5,
+        "upper_fence": 2434.5,
+        "outlier_count": 94,
+        "outlier_pct": 6.3002680965147455,
+        "iqr_status": "defined"
+      }
+    },
+    "hours-per-week": {
+      "records": 31259,
+      "valid": 31259,
+      "missing": 0,
+      "zero_count": 0,
+      "zero_pct": 0.0,
+      "mean": 40.399884833168045,
+      "median": 40.0,
+      "std": 12.351832767525524,
+      "min": 1.0,
+      "max": 99.0,
+      "p01": 8.0,
+      "q1": 40.0,
+      "q3": 45.0,
+      "p99": 80.0,
+      "iqr": 5.0,
+      "skewness": 0.2275959696769163,
+      "lower_fence": 32.5,
+      "upper_fence": 52.5,
+      "outlier_count": 8617,
+      "outlier_pct": 27.566460859272528,
+      "iqr_status": "defined"
+    }
+  },
+  "categorical_distributions": {
+    "workclass": {
+      "observed_nonmissing_cardinality": 8,
+      "categories": {
+        "<Missing>": {
+          "records": 1826,
+          "negative": 1660,
+          "positive": 166,
+          "positive_rate": 0.09090909090909091,
+          "low_support": false,
+          "representation_pct": 5.84151764291884
+        },
+        "Federal-gov": {
+          "records": 912,
+          "negative": 554,
+          "positive": 358,
+          "positive_rate": 0.3925438596491228,
+          "low_support": false,
+          "representation_pct": 2.9175597427940754
+        },
+        "Local-gov": {
+          "records": 1994,
+          "negative": 1405,
+          "positive": 589,
+          "positive_rate": 0.29538615847542626,
+          "low_support": false,
+          "representation_pct": 6.3789628586966955
+        },
+        "Never-worked": {
+          "records": 7,
+          "negative": 7,
+          "positive": 0,
+          "positive_rate": 0.0,
+          "low_support": true,
+          "representation_pct": 0.022393550657410666
+        },
+        "Private": {
+          "records": 21673,
+          "negative": 16934,
+          "positive": 4739,
+          "positive_rate": 0.21865916116827389,
+          "low_support": false,
+          "representation_pct": 69.33363191400876
+        },
+        "Self-emp-inc": {
+          "records": 1109,
+          "negative": 492,
+          "positive": 617,
+          "positive_rate": 0.5563570784490532,
+          "low_support": false,
+          "representation_pct": 3.5477782398669184
+        },
+        "Self-emp-not-inc": {
+          "records": 2452,
+          "negative": 1776,
+          "positive": 676,
+          "positive_rate": 0.27569331158238175,
+          "low_support": false,
+          "representation_pct": 7.844140887424421
+        },
+        "State-gov": {
+          "records": 1271,
+          "negative": 937,
+          "positive": 334,
+          "positive_rate": 0.26278520849724624,
+          "low_support": false,
+          "representation_pct": 4.066028983652708
+        },
+        "Without-pay": {
+          "records": 15,
+          "negative": 14,
+          "positive": 1,
+          "positive_rate": 0.06666666666666667,
+          "low_support": true,
+          "representation_pct": 0.04798617998016571
+        }
+      },
+      "missing_count": 1826
+    },
+    "education": {
+      "observed_nonmissing_cardinality": 16,
+      "categories": {
+        "10th": {
+          "records": 921,
+          "negative": 861,
+          "positive": 60,
+          "positive_rate": 0.06514657980456026,
+          "low_support": false,
+          "representation_pct": 2.9463514507821746
+        },
+        "11th": {
+          "records": 1154,
+          "negative": 1094,
+          "positive": 60,
+          "positive_rate": 0.05199306759098787,
+          "low_support": false,
+          "representation_pct": 3.6917367798074157
+        },
+        "12th": {
+          "records": 418,
+          "negative": 389,
+          "positive": 29,
+          "positive_rate": 0.06937799043062201,
+          "low_support": false,
+          "representation_pct": 1.3372148821139511
+        },
+        "1st-4th": {
+          "records": 162,
+          "negative": 155,
+          "positive": 7,
+          "positive_rate": 0.043209876543209874,
+          "low_support": true,
+          "representation_pct": 0.5182507437857897
+        },
+        "5th-6th": {
+          "records": 330,
+          "negative": 312,
+          "positive": 18,
+          "positive_rate": 0.05454545454545454,
+          "low_support": false,
+          "representation_pct": 1.0556959595636457
+        },
+        "7th-8th": {
+          "records": 597,
+          "negative": 562,
+          "positive": 35,
+          "positive_rate": 0.05862646566164154,
+          "low_support": false,
+          "representation_pct": 1.9098499632105954
+        },
+        "9th": {
+          "records": 494,
+          "negative": 468,
+          "positive": 26,
+          "positive_rate": 0.05263157894736842,
+          "low_support": false,
+          "representation_pct": 1.580344860680124
+        },
+        "Assoc-acdm": {
+          "records": 1015,
+          "negative": 754,
+          "positive": 261,
+          "positive_rate": 0.2571428571428571,
+          "low_support": false,
+          "representation_pct": 3.2470648453245463
+        },
+        "Assoc-voc": {
+          "records": 1314,
+          "negative": 963,
+          "positive": 351,
+          "positive_rate": 0.2671232876712329,
+          "low_support": false,
+          "representation_pct": 4.203589366262516
+        },
+        "Bachelors": {
+          "records": 5138,
+          "negative": 2975,
+          "positive": 2163,
+          "positive_rate": 0.4209809264305177,
+          "low_support": false,
+          "representation_pct": 16.43686618253943
+        },
+        "Doctorate": {
+          "records": 375,
+          "negative": 103,
+          "positive": 272,
+          "positive_rate": 0.7253333333333334,
+          "low_support": false,
+          "representation_pct": 1.1996544995041427
+        },
+        "HS-grad": {
+          "records": 10075,
+          "negative": 8503,
+          "positive": 1572,
+          "positive_rate": 0.15602977667493798,
+          "low_support": false,
+          "representation_pct": 32.23071755334464
+        },
+        "Masters": {
+          "records": 1683,
+          "negative": 767,
+          "positive": 916,
+          "positive_rate": 0.5442661913250149,
+          "low_support": false,
+          "representation_pct": 5.384049393774593
+        },
+        "Preschool": {
+          "records": 52,
+          "negative": 51,
+          "positive": 1,
+          "positive_rate": 0.019230769230769232,
+          "low_support": true,
+          "representation_pct": 0.16635209059790781
+        },
+        "Prof-school": {
+          "records": 524,
+          "negative": 135,
+          "positive": 389,
+          "positive_rate": 0.7423664122137404,
+          "low_support": false,
+          "representation_pct": 1.6763172206404555
+        },
+        "Some-college": {
+          "records": 7007,
+          "negative": 5687,
+          "positive": 1320,
+          "positive_rate": 0.18838304552590268,
+          "low_support": false,
+          "representation_pct": 22.415944208068076
+        }
+      },
+      "missing_count": 0
+    },
+    "marital-status": {
+      "observed_nonmissing_cardinality": 7,
+      "categories": {
+        "Divorced": {
+          "records": 4249,
+          "negative": 3826,
+          "positive": 423,
+          "positive_rate": 0.09955283596140269,
+          "low_support": false,
+          "representation_pct": 13.592885249048274
+        },
+        "Married-AF-spouse": {
+          "records": 23,
+          "negative": 14,
+          "positive": 9,
+          "positive_rate": 0.391304347826087,
+          "low_support": true,
+          "representation_pct": 0.07357880930292075
+        },
+        "Married-civ-spouse": {
+          "records": 14299,
+          "negative": 7894,
+          "positive": 6405,
+          "positive_rate": 0.4479334219176166,
+          "low_support": false,
+          "representation_pct": 45.7436258357593
+        },
+        "Married-spouse-absent": {
+          "records": 402,
+          "negative": 366,
+          "positive": 36,
+          "positive_rate": 0.08955223880597014,
+          "low_support": false,
+          "representation_pct": 1.2860296234684412
+        },
+        "Never-married": {
+          "records": 10354,
+          "negative": 9898,
+          "positive": 456,
+          "positive_rate": 0.04404095035734982,
+          "low_support": false,
+          "representation_pct": 33.12326050097572
+        },
+        "Separated": {
+          "records": 960,
+          "negative": 894,
+          "positive": 66,
+          "positive_rate": 0.06875,
+          "low_support": false,
+          "representation_pct": 3.0711155187306054
+        },
+        "Widowed": {
+          "records": 972,
+          "negative": 887,
+          "positive": 85,
+          "positive_rate": 0.0874485596707819,
+          "low_support": false,
+          "representation_pct": 3.1095044627147383
+        }
+      },
+      "missing_count": 0
+    },
+    "occupation": {
+      "observed_nonmissing_cardinality": 14,
+      "categories": {
+        "<Missing>": {
+          "records": 1833,
+          "negative": 1667,
+          "positive": 166,
+          "positive_rate": 0.09056192034915439,
+          "low_support": false,
+          "representation_pct": 5.86391119357625
+        },
+        "Adm-clerical": {
+          "records": 3612,
+          "negative": 3134,
+          "positive": 478,
+          "positive_rate": 0.13233665559246954,
+          "low_support": false,
+          "representation_pct": 11.555072139223903
+        },
+        "Armed-Forces": {
+          "records": 11,
+          "negative": 9,
+          "positive": 2,
+          "positive_rate": 0.18181818181818182,
+          "low_support": true,
+          "representation_pct": 0.03518986531878819
+        },
+        "Craft-repair": {
+          "records": 3849,
+          "negative": 2990,
+          "positive": 859,
+          "positive_rate": 0.2231748506105482,
+          "low_support": false,
+          "representation_pct": 12.313253782910522
+        },
+        "Exec-managerial": {
+          "records": 3955,
+          "negative": 2046,
+          "positive": 1909,
+          "positive_rate": 0.48268015170670037,
+          "low_support": false,
+          "representation_pct": 12.652356121437027
+        },
+        "Farming-fishing": {
+          "records": 995,
+          "negative": 875,
+          "positive": 120,
+          "positive_rate": 0.12060301507537688,
+          "low_support": false,
+          "representation_pct": 3.183083272017659
+        },
+        "Handlers-cleaners": {
+          "records": 1297,
+          "negative": 1204,
+          "positive": 93,
+          "positive_rate": 0.07170393215111796,
+          "low_support": false,
+          "representation_pct": 4.149205028951662
+        },
+        "Machine-op-inspct": {
+          "records": 1977,
+          "negative": 1736,
+          "positive": 241,
+          "positive_rate": 0.12190187152250885,
+          "low_support": false,
+          "representation_pct": 6.324578521385841
+        },
+        "Other-service": {
+          "records": 3170,
+          "negative": 3041,
+          "positive": 129,
+          "positive_rate": 0.04069400630914827,
+          "low_support": false,
+          "representation_pct": 10.141079369141687
+        },
+        "Priv-house-serv": {
+          "records": 156,
+          "negative": 154,
+          "positive": 2,
+          "positive_rate": 0.01282051282051282,
+          "low_support": true,
+          "representation_pct": 0.4990562717937234
+        },
+        "Prof-specialty": {
+          "records": 3927,
+          "negative": 2142,
+          "positive": 1785,
+          "positive_rate": 0.45454545454545453,
+          "low_support": false,
+          "representation_pct": 12.562781918807383
+        },
+        "Protective-serv": {
+          "records": 659,
+          "negative": 458,
+          "positive": 201,
+          "positive_rate": 0.30500758725341426,
+          "low_support": false,
+          "representation_pct": 2.108192840461947
+        },
+        "Sales": {
+          "records": 3385,
+          "negative": 2471,
+          "positive": 914,
+          "positive_rate": 0.27001477104874444,
+          "low_support": false,
+          "representation_pct": 10.828881282190729
+        },
+        "Tech-support": {
+          "records": 933,
+          "negative": 658,
+          "positive": 275,
+          "positive_rate": 0.2947481243301179,
+          "low_support": false,
+          "representation_pct": 2.984740394766307
+        },
+        "Transport-moving": {
+          "records": 1500,
+          "negative": 1194,
+          "positive": 306,
+          "positive_rate": 0.204,
+          "low_support": false,
+          "representation_pct": 4.798617998016571
+        }
+      },
+      "missing_count": 1833
+    },
+    "relationship": {
+      "observed_nonmissing_cardinality": 6,
+      "categories": {
+        "Husband": {
+          "records": 12574,
+          "negative": 6907,
+          "positive": 5667,
+          "positive_rate": 0.45069190392874187,
+          "low_support": false,
+          "representation_pct": 40.22521513804024
+        },
+        "Not-in-family": {
+          "records": 7972,
+          "negative": 7176,
+          "positive": 796,
+          "positive_rate": 0.09984947315604616,
+          "low_support": false,
+          "representation_pct": 25.503055120125403
+        },
+        "Other-relative": {
+          "records": 965,
+          "negative": 935,
+          "positive": 30,
+          "positive_rate": 0.031088082901554404,
+          "low_support": false,
+          "representation_pct": 3.0871109120573275
+        },
+        "Own-child": {
+          "records": 4927,
+          "negative": 4857,
+          "positive": 70,
+          "positive_rate": 0.014207428455449563,
+          "low_support": false,
+          "representation_pct": 15.761860584151764
+        },
+        "Unmarried": {
+          "records": 3313,
+          "negative": 3107,
+          "positive": 206,
+          "positive_rate": 0.06217929369151826,
+          "low_support": false,
+          "representation_pct": 10.598547618285934
+        },
+        "Wife": {
+          "records": 1508,
+          "negative": 797,
+          "positive": 711,
+          "positive_rate": 0.47148541114058357,
+          "low_support": false,
+          "representation_pct": 4.824210627339326
+        }
+      },
+      "missing_count": 0
+    },
+    "native-country": {
+      "observed_nonmissing_cardinality": 41,
+      "categories": {
+        "<Missing>": {
+          "records": 551,
+          "negative": 413,
+          "positive": 138,
+          "positive_rate": 0.25045372050816694,
+          "low_support": false,
+          "representation_pct": 1.7626923446047538
+        },
+        "Cambodia": {
+          "records": 20,
+          "negative": 13,
+          "positive": 7,
+          "positive_rate": 0.35,
+          "low_support": true,
+          "representation_pct": 0.06398157330688761
+        },
+        "Canada": {
+          "records": 109,
+          "negative": 68,
+          "positive": 41,
+          "positive_rate": 0.3761467889908257,
+          "low_support": false,
+          "representation_pct": 0.3486995745225375
+        },
+        "China": {
+          "records": 83,
+          "negative": 58,
+          "positive": 25,
+          "positive_rate": 0.30120481927710846,
+          "low_support": false,
+          "representation_pct": 0.26552352922358363
+        },
+        "Columbia": {
+          "records": 60,
+          "negative": 57,
+          "positive": 3,
+          "positive_rate": 0.05,
+          "low_support": true,
+          "representation_pct": 0.19194471992066284
+        },
+        "Cuba": {
+          "records": 95,
+          "negative": 74,
+          "positive": 21,
+          "positive_rate": 0.22105263157894736,
+          "low_support": false,
+          "representation_pct": 0.3039124732077162
+        },
+        "Dominican-Republic": {
+          "records": 68,
+          "negative": 64,
+          "positive": 4,
+          "positive_rate": 0.058823529411764705,
+          "low_support": true,
+          "representation_pct": 0.2175373492434179
+        },
+        "Ecuador": {
+          "records": 22,
+          "negative": 18,
+          "positive": 4,
+          "positive_rate": 0.18181818181818182,
+          "low_support": true,
+          "representation_pct": 0.07037973063757638
+        },
+        "El-Salvador": {
+          "records": 96,
+          "negative": 92,
+          "positive": 4,
+          "positive_rate": 0.041666666666666664,
+          "low_support": true,
+          "representation_pct": 0.30711155187306055
+        },
+        "England": {
+          "records": 89,
+          "negative": 57,
+          "positive": 32,
+          "positive_rate": 0.3595505617977528,
+          "low_support": false,
+          "representation_pct": 0.2847180012156499
+        },
+        "France": {
+          "records": 30,
+          "negative": 17,
+          "positive": 13,
+          "positive_rate": 0.43333333333333335,
+          "low_support": false,
+          "representation_pct": 0.09597235996033142
+        },
+        "Germany": {
+          "records": 133,
+          "negative": 96,
+          "positive": 37,
+          "positive_rate": 0.2781954887218045,
+          "low_support": false,
+          "representation_pct": 0.42547746249080265
+        },
+        "Greece": {
+          "records": 38,
+          "negative": 26,
+          "positive": 12,
+          "positive_rate": 0.3157894736842105,
+          "low_support": false,
+          "representation_pct": 0.12156498928308647
+        },
+        "Guatemala": {
+          "records": 49,
+          "negative": 47,
+          "positive": 2,
+          "positive_rate": 0.04081632653061224,
+          "low_support": true,
+          "representation_pct": 0.15675485460187466
+        },
+        "Haiti": {
+          "records": 51,
+          "negative": 45,
+          "positive": 6,
+          "positive_rate": 0.11764705882352941,
+          "low_support": true,
+          "representation_pct": 0.16315301193256343
+        },
+        "Holand-Netherlands": {
+          "records": 1,
+          "negative": 1,
+          "positive": 0,
+          "positive_rate": 0.0,
+          "low_support": true,
+          "representation_pct": 0.003199078665344381
+        },
+        "Honduras": {
+          "records": 14,
+          "negative": 13,
+          "positive": 1,
+          "positive_rate": 0.07142857142857142,
+          "low_support": true,
+          "representation_pct": 0.04478710131482133
+        },
+        "Hong": {
+          "records": 17,
+          "negative": 13,
+          "positive": 4,
+          "positive_rate": 0.23529411764705882,
+          "low_support": true,
+          "representation_pct": 0.05438433731085447
+        },
+        "Hungary": {
+          "records": 12,
+          "negative": 8,
+          "positive": 4,
+          "positive_rate": 0.3333333333333333,
+          "low_support": true,
+          "representation_pct": 0.03838894398413257
+        },
+        "India": {
+          "records": 89,
+          "negative": 55,
+          "positive": 34,
+          "positive_rate": 0.38202247191011235,
+          "low_support": false,
+          "representation_pct": 0.2847180012156499
+        },
+        "Iran": {
+          "records": 49,
+          "negative": 29,
+          "positive": 20,
+          "positive_rate": 0.40816326530612246,
+          "low_support": false,
+          "representation_pct": 0.15675485460187466
+        },
+        "Ireland": {
+          "records": 29,
+          "negative": 21,
+          "positive": 8,
+          "positive_rate": 0.27586206896551724,
+          "low_support": true,
+          "representation_pct": 0.09277328129498705
+        },
+        "Italy": {
+          "records": 60,
+          "negative": 43,
+          "positive": 17,
+          "positive_rate": 0.2833333333333333,
+          "low_support": false,
+          "representation_pct": 0.19194471992066284
+        },
+        "Jamaica": {
+          "records": 62,
+          "negative": 52,
+          "positive": 10,
+          "positive_rate": 0.16129032258064516,
+          "low_support": false,
+          "representation_pct": 0.1983428772513516
+        },
+        "Japan": {
+          "records": 61,
+          "negative": 41,
+          "positive": 20,
+          "positive_rate": 0.32786885245901637,
+          "low_support": false,
+          "representation_pct": 0.19514379858600722
+        },
+        "Laos": {
+          "records": 16,
+          "negative": 14,
+          "positive": 2,
+          "positive_rate": 0.125,
+          "low_support": true,
+          "representation_pct": 0.051185258645510094
+        },
+        "Mexico": {
+          "records": 588,
+          "negative": 563,
+          "positive": 25,
+          "positive_rate": 0.04251700680272109,
+          "low_support": false,
+          "representation_pct": 1.881058255222496
+        },
+        "Nicaragua": {
+          "records": 26,
+          "negative": 23,
+          "positive": 3,
+          "positive_rate": 0.11538461538461539,
+          "low_support": true,
+          "representation_pct": 0.08317604529895391
+        },
+        "Outlying-US(Guam-USVI-etc)": {
+          "records": 12,
+          "negative": 11,
+          "positive": 1,
+          "positive_rate": 0.08333333333333333,
+          "low_support": true,
+          "representation_pct": 0.03838894398413257
+        },
+        "Peru": {
+          "records": 31,
+          "negative": 28,
+          "positive": 3,
+          "positive_rate": 0.0967741935483871,
+          "low_support": true,
+          "representation_pct": 0.0991714386256758
+        },
+        "Philippines": {
+          "records": 186,
+          "negative": 129,
+          "positive": 57,
+          "positive_rate": 0.3064516129032258,
+          "low_support": false,
+          "representation_pct": 0.5950286317540548
+        },
+        "Poland": {
+          "records": 50,
+          "negative": 40,
+          "positive": 10,
+          "positive_rate": 0.2,
+          "low_support": false,
+          "representation_pct": 0.15995393326721905
+        },
+        "Portugal": {
+          "records": 49,
+          "negative": 37,
+          "positive": 12,
+          "positive_rate": 0.24489795918367346,
+          "low_support": false,
+          "representation_pct": 0.15675485460187466
+        },
+        "Puerto-Rico": {
+          "records": 123,
+          "negative": 110,
+          "positive": 13,
+          "positive_rate": 0.10569105691056911,
+          "low_support": false,
+          "representation_pct": 0.39348667583735886
+        },
+        "Scotland": {
+          "records": 14,
+          "negative": 12,
+          "positive": 2,
+          "positive_rate": 0.14285714285714285,
+          "low_support": true,
+          "representation_pct": 0.04478710131482133
+        },
+        "South": {
+          "records": 81,
+          "negative": 67,
+          "positive": 14,
+          "positive_rate": 0.1728395061728395,
+          "low_support": false,
+          "representation_pct": 0.25912537189289486
+        },
+        "Taiwan": {
+          "records": 39,
+          "negative": 21,
+          "positive": 18,
+          "positive_rate": 0.46153846153846156,
+          "low_support": false,
+          "representation_pct": 0.12476406794843085
+        },
+        "Thailand": {
+          "records": 17,
+          "negative": 14,
+          "positive": 3,
+          "positive_rate": 0.17647058823529413,
+          "low_support": true,
+          "representation_pct": 0.05438433731085447
+        },
+        "Trinadad&Tobago": {
+          "records": 22,
+          "negative": 20,
+          "positive": 2,
+          "positive_rate": 0.09090909090909091,
+          "low_support": true,
+          "representation_pct": 0.07037973063757638
+        },
+        "United-States": {
+          "records": 28052,
+          "negative": 21212,
+          "positive": 6840,
+          "positive_rate": 0.24383288179095966,
+          "low_support": false,
+          "representation_pct": 89.74055472024057
+        },
+        "Vietnam": {
+          "records": 49,
+          "negative": 46,
+          "positive": 3,
+          "positive_rate": 0.061224489795918366,
+          "low_support": true,
+          "representation_pct": 0.15675485460187466
+        },
+        "Yugoslavia": {
+          "records": 16,
+          "negative": 11,
+          "positive": 5,
+          "positive_rate": 0.3125,
+          "low_support": true,
+          "representation_pct": 0.051185258645510094
+        }
+      },
+      "missing_count": 551
+    }
+  },
+  "feature_target_associations": {
+    "age": {
+      "method": "point_biserial",
+      "effective_n": 31259,
+      "value": 0.2309006394458703,
+      "status": "defined",
+      "class_conditional": {
+        "0": {
+          "records": 23779,
+          "valid": 23779,
+          "missing": 0,
+          "zero_count": 0,
+          "zero_pct": 0.0,
+          "mean": 36.77076411960133,
+          "median": 34.0,
+          "std": 14.052078370095339,
+          "min": 17.0,
+          "max": 90.0,
+          "p01": 17.0,
+          "q1": 25.0,
+          "q3": 46.0,
+          "p99": 75.0,
+          "iqr": 21.0,
+          "skewness": 0.760022913951027,
+          "lower_fence": -6.5,
+          "upper_fence": 77.5,
+          "outlier_count": 125,
+          "outlier_pct": 0.5256739139576938,
+          "iqr_status": "defined"
+        },
+        "1": {
+          "records": 7480,
+          "valid": 7480,
+          "missing": 0,
+          "zero_count": 0,
+          "zero_pct": 0.0,
+          "mean": 44.163636363636364,
+          "median": 43.0,
+          "std": 10.51451927268294,
+          "min": 19.0,
+          "max": 90.0,
+          "p01": 25.0,
+          "q1": 36.0,
+          "q3": 51.0,
+          "p99": 71.0,
+          "iqr": 15.0,
+          "skewness": 0.5019402649804939,
+          "lower_fence": 13.5,
+          "upper_fence": 73.5,
+          "outlier_count": 55,
+          "outlier_pct": 0.7352941176470589,
+          "iqr_status": "defined"
+        }
+      }
+    },
+    "capital-gain": {
+      "method": "point_biserial",
+      "effective_n": 31259,
+      "value": 0.22344797709344344,
+      "status": "defined",
+      "class_conditional": {
+        "0": {
+          "records": 23779,
+          "valid": 23779,
+          "missing": 0,
+          "zero_count": 22826,
+          "zero_pct": 95.99226207998655,
+          "mean": 143.28007906135667,
+          "median": 0.0,
+          "std": 917.968585120587,
+          "min": 0.0,
+          "max": 41310.0,
+          "p01": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "p99": 4416.0,
+          "iqr": 0.0,
+          "skewness": 17.64183368111134,
+          "lower_fence": 0.0,
+          "upper_fence": 0.0,
+          "outlier_count": 953,
+          "outlier_pct": 4.007737920013457,
+          "iqr_status": "degenerate_zero_iqr"
+        },
+        "1": {
+          "records": 7480,
+          "valid": 7480,
+          "missing": 0,
+          "zero_count": 5879,
+          "zero_pct": 78.59625668449198,
+          "mean": 4032.8010695187168,
+          "median": 0.0,
+          "std": 14708.330306509999,
+          "min": 0.0,
+          "max": 99999.0,
+          "p01": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "p99": 99999.0,
+          "iqr": 0.0,
+          "skewness": 5.798355548195581,
+          "lower_fence": 0.0,
+          "upper_fence": 0.0,
+          "outlier_count": 1601,
+          "outlier_pct": 21.40374331550802,
+          "iqr_status": "degenerate_zero_iqr"
+        }
+      }
+    },
+    "capital-loss": {
+      "method": "point_biserial",
+      "effective_n": 31259,
+      "value": 0.1448143723745906,
+      "status": "defined",
+      "class_conditional": {
+        "0": {
+          "records": 23779,
+          "valid": 23779,
+          "missing": 0,
+          "zero_count": 23023,
+          "zero_pct": 96.82072416838386,
+          "mean": 56.38668573110728,
+          "median": 0.0,
+          "std": 318.94856923202013,
+          "min": 0.0,
+          "max": 4356.0,
+          "p01": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "p99": 1950.600000000035,
+          "iqr": 0.0,
+          "skewness": 5.765367637264194,
+          "lower_fence": 0.0,
+          "upper_fence": 0.0,
+          "outlier_count": 756,
+          "outlier_pct": 3.179275831616132,
+          "iqr_status": "degenerate_zero_iqr"
+        },
+        "1": {
+          "records": 7480,
+          "valid": 7480,
+          "missing": 0,
+          "zero_count": 6744,
+          "zero_pct": 90.16042780748663,
+          "mean": 194.39371657754012,
+          "median": 0.0,
+          "std": 594.1795935778554,
+          "min": 0.0,
+          "max": 3683.0,
+          "p01": 0.0,
+          "q1": 0.0,
+          "q3": 0.0,
+          "p99": 2415.0,
+          "iqr": 0.0,
+          "skewness": 2.8019208203562194,
+          "lower_fence": 0.0,
+          "upper_fence": 0.0,
+          "outlier_count": 736,
+          "outlier_pct": 9.83957219251337,
+          "iqr_status": "degenerate_zero_iqr"
+        }
+      }
+    },
+    "hours-per-week": {
+      "method": "point_biserial",
+      "effective_n": 31259,
+      "value": 0.23095318624953615,
+      "status": "defined",
+      "class_conditional": {
+        "0": {
+          "records": 23779,
+          "valid": 23779,
+          "missing": 0,
+          "zero_count": 0,
+          "zero_pct": 0.0,
+          "mean": 38.79994953530426,
+          "median": 40.0,
+          "std": 12.323736402875415,
+          "min": 1.0,
+          "max": 99.0,
+          "p01": 7.0,
+          "q1": 35.0,
+          "q3": 40.0,
+          "p99": 75.0,
+          "iqr": 5.0,
+          "skewness": 0.21020301191489824,
+          "lower_fence": 27.5,
+          "upper_fence": 47.5,
+          "outlier_count": 7490,
+          "outlier_pct": 31.49838092434501,
+          "iqr_status": "defined"
+        },
+        "1": {
+          "records": 7480,
+          "valid": 7480,
+          "missing": 0,
+          "zero_count": 0,
+          "zero_pct": 0.0,
+          "mean": 45.48609625668449,
+          "median": 40.0,
+          "std": 10.990025464724615,
+          "min": 1.0,
+          "max": 99.0,
+          "p01": 13.0,
+          "q1": 40.0,
+          "q3": 50.0,
+          "p99": 80.0,
+          "iqr": 10.0,
+          "skewness": 0.6765648499620315,
+          "lower_fence": 25.0,
+          "upper_fence": 65.0,
+          "outlier_count": 497,
+          "outlier_pct": 6.644385026737968,
+          "iqr_status": "defined"
+        }
+      }
+    },
+    "workclass": {
+      "method": "bias_corrected_cramers_v",
+      "effective_n": 31259,
+      "value": 0.1836731351421129,
+      "status": "defined",
+      "table_shape": [
+        9,
+        2
+      ],
+      "expected_below_5": 2,
+      "cells": 18
+    },
+    "education": {
+      "method": "bias_corrected_cramers_v",
+      "effective_n": 31259,
+      "value": 0.36814427160415825,
+      "status": "defined",
+      "table_shape": [
+        16,
+        2
+      ],
+      "expected_below_5": 0,
+      "cells": 32
+    },
+    "marital-status": {
+      "method": "bias_corrected_cramers_v",
+      "effective_n": 31259,
+      "value": 0.45131130351853715,
+      "status": "defined",
+      "table_shape": [
+        7,
+        2
+      ],
+      "expected_below_5": 0,
+      "cells": 14
+    },
+    "occupation": {
+      "method": "bias_corrected_cramers_v",
+      "effective_n": 31259,
+      "value": 0.35525168091187814,
+      "status": "defined",
+      "table_shape": [
+        15,
+        2
+      ],
+      "expected_below_5": 1,
+      "cells": 30
+    },
+    "relationship": {
+      "method": "bias_corrected_cramers_v",
+      "effective_n": 31259,
+      "value": 0.4578398434969291,
+      "status": "defined",
+      "table_shape": [
+        6,
+        2
+      ],
+      "expected_below_5": 0,
+      "cells": 12
+    },
+    "native-country": {
+      "method": "bias_corrected_cramers_v",
+      "effective_n": 31259,
+      "value": 0.090232679486478,
+      "status": "defined",
+      "table_shape": [
+        42,
+        2
+      ],
+      "expected_below_5": 11,
+      "cells": 84
+    }
+  },
+  "proxy_associations": {
+    "age": {
+      "sex": {
+        "method": "correlation_ratio_eta",
+        "effective_n": 31259,
+        "value": 0.09140514301921784,
+        "status": "defined"
+      },
+      "race": {
+        "method": "correlation_ratio_eta",
+        "effective_n": 31259,
+        "value": 0.041151867041095164,
+        "status": "defined"
+      }
+    },
+    "workclass": {
+      "sex": {
+        "method": "bias_corrected_cramers_v",
+        "effective_n": 31259,
+        "value": 0.16050516690733707,
+        "status": "defined",
+        "table_shape": [
+          9,
+          2
+        ],
+        "expected_below_5": 3,
+        "cells": 18
+      },
+      "race": {
+        "method": "bias_corrected_cramers_v",
+        "effective_n": 31259,
+        "value": 0.05709506611194603,
+        "status": "defined",
+        "table_shape": [
+          9,
+          5
+        ],
+        "expected_below_5": 8,
+        "cells": 45
+      }
+    },
+    "education": {
+      "sex": {
+        "method": "bias_corrected_cramers_v",
+        "effective_n": 31259,
+        "value": 0.09243846863366847,
+        "status": "defined",
+        "table_shape": [
+          16,
+          2
+        ],
+        "expected_below_5": 0,
+        "cells": 32
+      },
+      "race": {
+        "method": "bias_corrected_cramers_v",
+        "effective_n": 31259,
+        "value": 0.07294831512738136,
+        "status": "defined",
+        "table_shape": [
+          16,
+          5
+        ],
+        "expected_below_5": 16,
+        "cells": 80
+      }
+    },
+    "marital-status": {
+      "sex": {
+        "method": "bias_corrected_cramers_v",
+        "effective_n": 31259,
+        "value": 0.4555923633435709,
+        "status": "defined",
+        "table_shape": [
+          7,
+          2
+        ],
+        "expected_below_5": 0,
+        "cells": 14
+      },
+      "race": {
+        "method": "bias_corrected_cramers_v",
+        "effective_n": 31259,
+        "value": 0.0807449821513876,
+        "status": "defined",
+        "table_shape": [
+          7,
+          5
+        ],
+        "expected_below_5": 6,
+        "cells": 35
+      }
+    },
+    "occupation": {
+      "sex": {
+        "method": "bias_corrected_cramers_v",
+        "effective_n": 31259,
+        "value": 0.4277887375087582,
+        "status": "defined",
+        "table_shape": [
+          15,
+          2
+        ],
+        "expected_below_5": 1,
+        "cells": 30
+      },
+      "race": {
+        "method": "bias_corrected_cramers_v",
+        "effective_n": 31259,
+        "value": 0.07713633790801716,
+        "status": "defined",
+        "table_shape": [
+          15,
+          5
+        ],
+        "expected_below_5": 7,
+        "cells": 75
+      }
+    },
+    "relationship": {
+      "sex": {
+        "method": "bias_corrected_cramers_v",
+        "effective_n": 31259,
+        "value": 0.6460414118757359,
+        "status": "defined",
+        "table_shape": [
+          6,
+          2
+        ],
+        "expected_below_5": 0,
+        "cells": 12
+      },
+      "race": {
+        "method": "bias_corrected_cramers_v",
+        "effective_n": 31259,
+        "value": 0.10159195612497814,
+        "status": "defined",
+        "table_shape": [
+          6,
+          5
+        ],
+        "expected_below_5": 0,
+        "cells": 30
+      }
+    },
+    "capital-gain": {
+      "sex": {
+        "method": "correlation_ratio_eta",
+        "effective_n": 31259,
+        "value": 0.048599985993825465,
+        "status": "defined"
+      },
+      "race": {
+        "method": "correlation_ratio_eta",
+        "effective_n": 31259,
+        "value": 0.0233610863732219,
+        "status": "defined"
+      }
+    },
+    "capital-loss": {
+      "sex": {
+        "method": "correlation_ratio_eta",
+        "effective_n": 31259,
+        "value": 0.04433541449040491,
+        "status": "defined"
+      },
+      "race": {
+        "method": "correlation_ratio_eta",
+        "effective_n": 31259,
+        "value": 0.028586682093661574,
+        "status": "defined"
+      }
+    },
+    "hours-per-week": {
+      "sex": {
+        "method": "correlation_ratio_eta",
+        "effective_n": 31259,
+        "value": 0.23411069744444282,
+        "status": "defined"
+      },
+      "race": {
+        "method": "correlation_ratio_eta",
+        "effective_n": 31259,
+        "value": 0.050552473859521725,
+        "status": "defined"
+      }
+    },
+    "native-country": {
+      "sex": {
+        "method": "bias_corrected_cramers_v",
+        "effective_n": 31259,
+        "value": 0.053498978779552744,
+        "status": "defined",
+        "table_shape": [
+          42,
+          2
+        ],
+        "expected_below_5": 6,
+        "cells": 84
+      },
+      "race": {
+        "method": "bias_corrected_cramers_v",
+        "effective_n": 31259,
+        "value": 0.39936491525788437,
+        "status": "defined",
+        "table_shape": [
+          42,
+          5
+        ],
+        "expected_below_5": 143,
+        "cells": 210
+      }
+    }
+  },
+  "profile_repetition": {
+    "records": 31259,
+    "distinct_profiles": 25093,
+    "singleton_profiles": 22296,
+    "repeated_profiles": 2797,
+    "excess_repetitions": 6166,
+    "records_in_repeated_profiles": 8963,
+    "profile_diversity_pct": 80.27448094948655,
+    "max_group_size": 36,
+    "bands": {
+      "1": {
+        "groups": 22296,
+        "records": 22296,
+        "group_pct": 88.85346510979157,
+        "record_pct": 71.32665792251831
+      },
+      "2": {
+        "groups": 1633,
+        "records": 3266,
+        "group_pct": 6.507791017415215,
+        "record_pct": 10.448190921014747
+      },
+      "3-5": {
+        "groups": 898,
+        "records": 3178,
+        "group_pct": 3.578687283306101,
+        "record_pct": 10.166671998464443
+      },
+      "6-10": {
+        "groups": 204,
+        "records": 1506,
+        "group_pct": 0.8129757302833459,
+        "record_pct": 4.817812470008637
+      },
+      "11+": {
+        "groups": 62,
+        "records": 1013,
+        "group_pct": 0.247080859203762,
+        "record_pct": 3.240666687993858
+      }
+    },
+    "conflicting_label_groups": 705,
+    "records_in_conflicting_groups": 2750
+  },
+  "warnings": [
+    {
+      "type": "low_category_support",
+      "feature": "workclass",
+      "category": "Never-worked"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "workclass",
+      "category": "Without-pay"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "education",
+      "category": "1st-4th"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "education",
+      "category": "Preschool"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "marital-status",
+      "category": "Married-AF-spouse"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "occupation",
+      "category": "Armed-Forces"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "occupation",
+      "category": "Priv-house-serv"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Cambodia"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Columbia"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Dominican-Republic"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Ecuador"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "El-Salvador"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Guatemala"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Haiti"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Holand-Netherlands"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Honduras"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Hong"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Hungary"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Ireland"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Laos"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Nicaragua"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Outlying-US(Guam-USVI-etc)"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Peru"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Scotland"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Thailand"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Trinadad&Tobago"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Vietnam"
+    },
+    {
+      "type": "low_category_support",
+      "feature": "native-country",
+      "category": "Yugoslavia"
+    },
+    {
+      "type": "degenerate_iqr",
+      "feature": "capital-gain"
+    },
+    {
+      "type": "degenerate_iqr",
+      "feature": "capital-loss"
+    },
+    {
+      "type": "association_caution",
+      "feature": "workclass",
+      "with": "income",
+      "status": "defined",
+      "expected_below_5": 2
+    },
+    {
+      "type": "association_caution",
+      "feature": "occupation",
+      "with": "income",
+      "status": "defined",
+      "expected_below_5": 1
+    },
+    {
+      "type": "association_caution",
+      "feature": "native-country",
+      "with": "income",
+      "status": "defined",
+      "expected_below_5": 11
+    },
+    {
+      "type": "association_caution",
+      "feature": "workclass",
+      "with": "sex",
+      "status": "defined",
+      "expected_below_5": 3
+    },
+    {
+      "type": "association_caution",
+      "feature": "workclass",
+      "with": "race",
+      "status": "defined",
+      "expected_below_5": 8
+    },
+    {
+      "type": "association_caution",
+      "feature": "education",
+      "with": "race",
+      "status": "defined",
+      "expected_below_5": 16
+    },
+    {
+      "type": "association_caution",
+      "feature": "marital-status",
+      "with": "race",
+      "status": "defined",
+      "expected_below_5": 6
+    },
+    {
+      "type": "association_caution",
+      "feature": "occupation",
+      "with": "sex",
+      "status": "defined",
+      "expected_below_5": 1
+    },
+    {
+      "type": "association_caution",
+      "feature": "occupation",
+      "with": "race",
+      "status": "defined",
+      "expected_below_5": 7
+    },
+    {
+      "type": "association_caution",
+      "feature": "native-country",
+      "with": "sex",
+      "status": "defined",
+      "expected_below_5": 6
+    },
+    {
+      "type": "association_caution",
+      "feature": "native-country",
+      "with": "race",
+      "status": "defined",
+      "expected_below_5": 143
+    }
+  ],
+  "validation": {
+    "training_fingerprints_verified": true,
+    "count_reconciliation": true,
+    "profile_totals_verified": true
+  },
+  "figure_manifest": {
+    "outputs/figures/eda_missing_values.png": {
+      "sha256": "4df97691d38568b158bf00297b978a41f23a7538a867a0fd756d39d6da4a8adf",
+      "bytes": 54734
+    },
+    "outputs/figures/eda_target_distribution.png": {
+      "sha256": "247036b05c2396c687268949c38c9b9227c4168fdae491f3c6b62e4d797bda5b",
+      "bytes": 23960
+    },
+    "outputs/figures/eda_sensitive_distribution.png": {
+      "sha256": "36c2011289a3a2dd4d6e419a3afe682750114a973b8f1c484890d3a588a17f23",
+      "bytes": 56472
+    },
+    "outputs/figures/eda_group_positive_rates.png": {
+      "sha256": "edf8d9c0de05e5b779c2c314955b56e1f240d47135a4101fe209f4627f18dc56",
+      "bytes": 57084
+    },
+    "outputs/figures/eda_numerical_distributions.png": {
+      "sha256": "729a912895578c987d2fed0fcab761f41610cd34baca8e95ba8afcfc0f88f28c",
+      "bytes": 92682
+    },
+    "outputs/figures/eda_categorical_distributions.png": {
+      "sha256": "61db43c317a7cb7686d94c58e81de596dc5c50e8b56ddf567be284275b371d5c",
+      "bytes": 195648
+    },
+    "outputs/figures/eda_numerical_target_relationships.png": {
+      "sha256": "118c4f958542e3d60f957d51e1ab90f34f460a4ccdc01ab2f8d78b1324e5e662",
+      "bytes": 74620
+    },
+    "outputs/figures/eda_categorical_target_associations.png": {
+      "sha256": "62d5a90c41ce98d34d06f92507428530f194dc1f3dfc4a1dc254372f4975a6c3",
+      "bytes": 35791
+    },
+    "outputs/figures/eda_proxy_associations.png": {
+      "sha256": "74bf44d9f51a6e445e4ec06775bde087a8c9fa82170f8f20beb07968424383c0",
+      "bytes": 83555
+    },
+    "outputs/figures/eda_profile_repetition.png": {
+      "sha256": "414327f803ff23dbeeb97d1547ed97f2cb8740a3bf75249520c2fe1a622bf116",
+      "bytes": 31892
+    }
+  }
+}

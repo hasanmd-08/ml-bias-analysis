@@ -1,0 +1,3923 @@
+{
+  "metadata": {
+    "schema_version": 1,
+    "task": "MIN-TASK-007",
+    "stage": "S07",
+    "execution_phase": "F02",
+    "execution_mode": "production",
+    "execution_started_utc": "2026-12-03T09:21:55.661395+00:00"
+  },
+  "provenance": {
+    "accepted_checkpoint": "d6e9da3dd65c17495c5451e9ceb4b21f589ce055",
+    "source_checkout_head": "d6e9da3dd65c17495c5451e9ceb4b21f589ce055",
+    "head_verified": true,
+    "source_fingerprints": {
+      "src/fairness_runner.py": {
+        "sha256": "8c7418023fd6c9fabd434618f75619181ebcf4c6e8c20cc2c810ad913c1f695a",
+        "bytes": 31591
+      },
+      "src/fairness.py": {
+        "sha256": "69cc4d2a4df81beca6c58644f78f6225b46a4047210a7ab5045485607c46630d",
+        "bytes": 12247
+      },
+      "src/baseline_runner.py": {
+        "sha256": "e82f1a4dce28b8e400d0c81fe35b44c0c39c7bf410dea728c1dc5fc86515b790",
+        "bytes": 33928
+      },
+      "src/baseline_model.py": {
+        "sha256": "98aaaa8fdd96a2ba1a44fd6bbc439cc59690bffe9be80777d68e8d2f599c3e8e",
+        "bytes": 9720
+      },
+      "src/data_loader.py": {
+        "sha256": "809609fe6b49347d61616abdf1b2c3dd9e238efd2e9652aa94e2efb9a597b0f8",
+        "bytes": 73372
+      },
+      "src/preprocessing.py": {
+        "sha256": "8576e9d2a87b58e83bcb44e1172115fd50d4c05af8fac637a4e7f556d3192adb",
+        "bytes": 10336
+      },
+      "src/preprocessing_runner.py": {
+        "sha256": "0e0204fdbb0c6356d3a2ac4e3d3ce9919d0c5bf4f87ca0e340fbd8566078eecd",
+        "bytes": 22254
+      },
+      "src/eda.py": {
+        "sha256": "1328e5cc94dc3cd64f98a262b1012a3d2a835d2c05e52e76a49d0df7039a269e",
+        "bytes": 26775
+      }
+    },
+    "reference_semantics": "Authenticated upstream declarations; only validation observations recomputed."
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.5.2",
+    "joblib": "1.4.2",
+    "dependency_lock": {
+      "path": "requirements-lock.txt",
+      "sha256": "4ea257cd8da035dd1d605dbf69eb99e9194a238ac475b7ee529759e34507e3e7",
+      "bytes": 383,
+      "verification": "installed_versions_match_lock",
+      "packages_checked": 22
+    },
+    "fairlearn": "0.12.0"
+  },
+  "input_fingerprints": {
+    "files": {
+      "outputs/metrics/split_summary.json": {
+        "bytes": 12348,
+        "sha256": "dd4bb7480d74c170f9a4e2f30146488490eef9665bd3efc761bd351d45527164"
+      },
+      "configs/config.json": {
+        "sha256": "fdd02a2c6d7fee92b51e192cc78bbd14847746341b2cc0ec97d8be4fd9f99e86",
+        "bytes": 7145
+      },
+      "artifacts/models/baseline_logistic_regression.joblib": {
+        "bytes": 1647,
+        "sha256": "7eae8ef96620b88f90a9d0bd8ec8ee90bf4cff36555f42ed6fe88f2526f44dbd"
+      },
+      "outputs/metrics/baseline_summary.json": {
+        "bytes": 27953,
+        "sha256": "3bac6c725dce45bbd25d32b0a2931d8ed94b9b0d9c60de17ee8b9cd0a9dcb3e0"
+      },
+      "artifacts/preprocessing/preprocessor.joblib": {
+        "bytes": 6957,
+        "sha256": "51dcc89163eb503527f5c1aa4ef813b2ade9eedf0033598a1ed4ad74da623692"
+      },
+      "outputs/metrics/preprocessing_summary.json": {
+        "bytes": 16388,
+        "sha256": "ffbc3a76550f01bee5c67a4164e5d3c7a72a2213283ac9d930771d54fc3a0bb7"
+      },
+      "data/processed/validation.csv": {
+        "sha256": "dd114a24e7472549d794612997946a9661a92b6eb7589b7e5f94d9d96b1609a3",
+        "bytes": 1084725
+      }
+    },
+    "validation_declaration": {
+      "bytes": 1084725,
+      "sha256": "dd114a24e7472549d794612997946a9661a92b6eb7589b7e5f94d9d96b1609a3"
+    },
+    "assignment_declaration": "cfc6c9123969129697759538a5e7e236df545d729b2caf6fe66d4f7c3a81b94d",
+    "assignment_file_rehashed": false,
+    "record_access_scope": [
+      "data/processed/validation.csv"
+    ]
+  },
+  "baseline_reconciliation": {
+    "reference": {
+      "observations": 7815,
+      "metrics": {
+        "accuracy": {
+          "value": 0.8464491362763915,
+          "status": "defined"
+        },
+        "balanced_accuracy": {
+          "value": 0.7552332090759653,
+          "status": "defined"
+        },
+        "precision": {
+          "value": 0.724,
+          "status": "defined"
+        },
+        "recall": {
+          "value": 0.5801282051282052,
+          "status": "defined"
+        },
+        "specificity": {
+          "value": 0.9303382130237254,
+          "status": "defined"
+        },
+        "f1": {
+          "value": 0.6441281138790036,
+          "status": "defined"
+        },
+        "roc_auc": {
+          "value": 0.9016359205184294,
+          "status": "defined"
+        },
+        "average_precision": {
+          "value": 0.759260580198894,
+          "status": "defined"
+        },
+        "log_loss": {
+          "value": 0.3249495099591848,
+          "status": "defined"
+        },
+        "majority_class_accuracy": {
+          "value": 0.7604606525911708,
+          "status": "defined"
+        }
+      },
+      "label_order": [
+        0,
+        1
+      ],
+      "confusion_matrix": [
+        [
+          5529,
+          414
+        ],
+        [
+          786,
+          1086
+        ]
+      ],
+      "actual_counts": {
+        "0": 5943,
+        "1": 1872
+      },
+      "predicted_counts": {
+        "0": 6315,
+        "1": 1500
+      }
+    },
+    "observed": {
+      "observations": 7815,
+      "metrics": {
+        "accuracy": {
+          "value": 0.8464491362763915,
+          "status": "defined"
+        },
+        "balanced_accuracy": {
+          "value": 0.7552332090759653,
+          "status": "defined"
+        },
+        "precision": {
+          "value": 0.724,
+          "status": "defined"
+        },
+        "recall": {
+          "value": 0.5801282051282052,
+          "status": "defined"
+        },
+        "specificity": {
+          "value": 0.9303382130237254,
+          "status": "defined"
+        },
+        "f1": {
+          "value": 0.6441281138790036,
+          "status": "defined"
+        },
+        "roc_auc": {
+          "value": 0.9016359205184294,
+          "status": "defined"
+        },
+        "average_precision": {
+          "value": 0.759260580198894,
+          "status": "defined"
+        },
+        "log_loss": {
+          "value": 0.3249495099591848,
+          "status": "defined"
+        },
+        "majority_class_accuracy": {
+          "value": 0.7604606525911708,
+          "status": "defined"
+        }
+      },
+      "label_order": [
+        0,
+        1
+      ],
+      "confusion_matrix": [
+        [
+          5529,
+          414
+        ],
+        [
+          786,
+          1086
+        ]
+      ],
+      "actual_counts": {
+        "0": 5943,
+        "1": 1872
+      },
+      "predicted_counts": {
+        "0": 6315,
+        "1": 1500
+      }
+    },
+    "exact_checks": {
+      "observations": true,
+      "label_order": true,
+      "confusion_matrix": true,
+      "actual_counts": true,
+      "predicted_counts": true
+    },
+    "metrics": {
+      "accuracy": {
+        "status": "matched",
+        "absolute_discrepancy": 0.0
+      },
+      "balanced_accuracy": {
+        "status": "matched",
+        "absolute_discrepancy": 0.0
+      },
+      "precision": {
+        "status": "matched",
+        "absolute_discrepancy": 0.0
+      },
+      "recall": {
+        "status": "matched",
+        "absolute_discrepancy": 0.0
+      },
+      "specificity": {
+        "status": "matched",
+        "absolute_discrepancy": 0.0
+      },
+      "f1": {
+        "status": "matched",
+        "absolute_discrepancy": 0.0
+      },
+      "roc_auc": {
+        "status": "matched",
+        "absolute_discrepancy": 0.0
+      },
+      "average_precision": {
+        "status": "matched",
+        "absolute_discrepancy": 0.0
+      },
+      "log_loss": {
+        "status": "matched",
+        "absolute_discrepancy": 0.0
+      },
+      "majority_class_accuracy": {
+        "status": "matched",
+        "absolute_discrepancy": 0.0
+      }
+    },
+    "absolute_tolerance": 1e-12,
+    "status": "matched",
+    "validation_population": {
+      "rows": 7815,
+      "fields": 18,
+      "predictors": 10,
+      "unique_record_ids": 7815,
+      "distinct_profiles": 6345,
+      "actual_counts": {
+        "0": 5943,
+        "1": 1872
+      }
+    },
+    "inherited_disjointness": {
+      "record_id_overlap": 0,
+      "profile_overlap": 0,
+      "source": "outputs/metrics/baseline_summary.json",
+      "newly_measured": false
+    },
+    "overall_selection_rate": 0.19193857965451055,
+    "overall_actual_positive_rate": 0.23953934740882918
+  },
+  "prediction_contract": {
+    "positive_class": 1,
+    "negative_class": 0,
+    "threshold": 0.5,
+    "tie_class": 1,
+    "probability_sum_atol": 1e-12,
+    "feature_count": 99,
+    "matrix": "CSR float64",
+    "prediction_only": true,
+    "unweighted": true
+  },
+  "support_policy": {
+    "thresholds": {
+      "total": 30,
+      "actual_positive": 10,
+      "actual_negative": 10
+    },
+    "undefined": "Null with a mathematical or group-coverage reason.",
+    "low_support": "Defined low-support groups remain in aggregates and are flagged.",
+    "directional": "Comparison minus reference; directional ratio is comparison divided by reference.",
+    "multigroup": "Full-scope between-group extrema; equalized odds uses worst case.",
+    "interpretation": "Descriptive evaluation on the development validation partition."
+  },
+  "group_metrics": {
+    "sex": {
+      "groups": [
+        {
+          "group": {
+            "sex": "Female"
+          },
+          "counts": {
+            "total": 2593,
+            "actual_positive": 284,
+            "actual_negative": 2309,
+            "predicted_positive": 215,
+            "predicted_negative": 2378
+          },
+          "confusion_matrix": [
+            [
+              2248,
+              61
+            ],
+            [
+              130,
+              154
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.33179782469609725,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.10952564596991901,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.0829155418434246,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.9263401465483996,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.7579175790995432,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.7162790697674418,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.5422535211267606,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.9735816370723257,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.026418362927674317,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.45774647887323944,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.6172344689378757,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.5422535211267606,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.9735816370723257,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": true,
+              "actual_negative": true
+            },
+            "low_support": false,
+            "warnings": []
+          }
+        },
+        {
+          "group": {
+            "sex": "Male"
+          },
+          "counts": {
+            "total": 5222,
+            "actual_positive": 1588,
+            "actual_negative": 3634,
+            "predicted_positive": 1285,
+            "predicted_negative": 3937
+          },
+          "confusion_matrix": [
+            [
+              3281,
+              353
+            ],
+            [
+              656,
+              932
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.6682021753039028,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.3040980467253926,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.24607430103408656,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.8067790118728456,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.7448818117166587,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.7252918287937743,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.5869017632241813,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.902861860209136,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.09713813979086407,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.41309823677581864,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.6487991646362687,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.5869017632241813,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.902861860209136,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": true,
+              "actual_negative": true
+            },
+            "low_support": false,
+            "warnings": []
+          }
+        }
+      ],
+      "reconciliation": {
+        "counts": true,
+        "confusion": true,
+        "population_share": true
+      }
+    },
+    "race": {
+      "groups": [
+        {
+          "group": {
+            "race": "Amer-Indian-Eskimo"
+          },
+          "counts": {
+            "total": 77,
+            "actual_positive": 9,
+            "actual_negative": 68,
+            "predicted_positive": 5,
+            "predicted_negative": 72
+          },
+          "confusion_matrix": [
+            [
+              66,
+              2
+            ],
+            [
+              6,
+              3
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.009852847088931542,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.11688311688311688,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.06493506493506493,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.8961038961038961,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.6519607843137255,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.6,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.3333333333333333,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.9705882352941176,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.029411764705882353,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.6666666666666666,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.42857142857142855,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.3333333333333333,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.9705882352941176,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": false,
+              "actual_negative": true
+            },
+            "low_support": true,
+            "warnings": [
+              "below_minimum_actual_positive"
+            ]
+          }
+        },
+        {
+          "group": {
+            "race": "Asian-Pac-Islander"
+          },
+          "counts": {
+            "total": 243,
+            "actual_positive": 65,
+            "actual_negative": 178,
+            "predicted_positive": 75,
+            "predicted_negative": 168
+          },
+          "confusion_matrix": [
+            [
+              153,
+              25
+            ],
+            [
+              15,
+              50
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.03109404990403071,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.2674897119341564,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.30864197530864196,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.8353909465020576,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.814390665514261,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.6666666666666666,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.7692307692307693,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.8595505617977528,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.1404494382022472,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.23076923076923078,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.7142857142857143,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.7692307692307693,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.8595505617977528,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": true,
+              "actual_negative": true
+            },
+            "low_support": false,
+            "warnings": []
+          }
+        },
+        {
+          "group": {
+            "race": "Black"
+          },
+          "counts": {
+            "total": 750,
+            "actual_positive": 91,
+            "actual_negative": 659,
+            "predicted_positive": 70,
+            "predicted_negative": 680
+          },
+          "confusion_matrix": [
+            [
+              639,
+              20
+            ],
+            [
+              41,
+              50
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.09596928982725528,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.12133333333333333,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.09333333333333334,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.9186666666666666,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.7595507678967467,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.7142857142857143,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.5494505494505495,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.9696509863429439,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.030349013657056147,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.45054945054945056,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.6211180124223602,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.5494505494505495,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.9696509863429439,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": true,
+              "actual_negative": true
+            },
+            "low_support": false,
+            "warnings": []
+          }
+        },
+        {
+          "group": {
+            "race": "Other"
+          },
+          "counts": {
+            "total": 65,
+            "actual_positive": 8,
+            "actual_negative": 57,
+            "predicted_positive": 4,
+            "predicted_negative": 61
+          },
+          "confusion_matrix": [
+            [
+              55,
+              2
+            ],
+            [
+              6,
+              2
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.008317338451695458,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.12307692307692308,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.06153846153846154,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.8769230769230769,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.6074561403508771,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.5,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.25,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.9649122807017544,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.03508771929824561,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.75,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.3333333333333333,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.25,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.9649122807017544,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": false,
+              "actual_negative": true
+            },
+            "low_support": true,
+            "warnings": [
+              "below_minimum_actual_positive"
+            ]
+          }
+        },
+        {
+          "group": {
+            "race": "White"
+          },
+          "counts": {
+            "total": 6680,
+            "actual_positive": 1699,
+            "actual_negative": 4981,
+            "predicted_positive": 1346,
+            "predicted_negative": 5334
+          },
+          "confusion_matrix": [
+            [
+              4616,
+              365
+            ],
+            [
+              718,
+              981
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.854766474728087,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.25434131736526944,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.20149700598802395,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.837874251497006,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.752060005773558,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.7288261515601783,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.5773984696880518,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.9267215418590644,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.07327845814093556,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.4226015303119482,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.6443349753694582,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.5773984696880518,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.9267215418590644,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": true,
+              "actual_negative": true
+            },
+            "low_support": false,
+            "warnings": []
+          }
+        }
+      ],
+      "reconciliation": {
+        "counts": true,
+        "confusion": true,
+        "population_share": true
+      }
+    },
+    "intersection": {
+      "groups": [
+        {
+          "group": {
+            "sex": "Female",
+            "race": "Amer-Indian-Eskimo"
+          },
+          "counts": {
+            "total": 31,
+            "actual_positive": 3,
+            "actual_negative": 28,
+            "predicted_positive": 1,
+            "predicted_negative": 30
+          },
+          "confusion_matrix": [
+            [
+              28,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.003966730646193218,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.0967741935483871,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.03225806451612903,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.9354838709677419,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.6666666666666666,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 1.0,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.3333333333333333,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 1.0,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.0,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.6666666666666666,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.5,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.3333333333333333,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 1.0,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": false,
+              "actual_negative": true
+            },
+            "low_support": true,
+            "warnings": [
+              "below_minimum_actual_positive"
+            ]
+          }
+        },
+        {
+          "group": {
+            "sex": "Female",
+            "race": "Asian-Pac-Islander"
+          },
+          "counts": {
+            "total": 72,
+            "actual_positive": 7,
+            "actual_negative": 65,
+            "predicted_positive": 8,
+            "predicted_negative": 64
+          },
+          "confusion_matrix": [
+            [
+              63,
+              2
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.009213051823416507,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.09722222222222222,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.1111111111111111,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.9583333333333334,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.9131868131868132,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.75,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.8571428571428571,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.9692307692307692,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.03076923076923077,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.14285714285714285,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.8,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.8571428571428571,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.9692307692307692,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": false,
+              "actual_negative": true
+            },
+            "low_support": true,
+            "warnings": [
+              "below_minimum_actual_positive"
+            ]
+          }
+        },
+        {
+          "group": {
+            "sex": "Female",
+            "race": "Black"
+          },
+          "counts": {
+            "total": 357,
+            "actual_positive": 16,
+            "actual_negative": 341,
+            "predicted_positive": 14,
+            "predicted_negative": 343
+          },
+          "confusion_matrix": [
+            [
+              335,
+              6
+            ],
+            [
+              8,
+              8
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.04568138195777351,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.04481792717086835,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.0392156862745098,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.9607843137254902,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.7412023460410557,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.5714285714285714,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.5,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.9824046920821115,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.017595307917888565,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.5,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.5333333333333333,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.5,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.9824046920821115,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": true,
+              "actual_negative": true
+            },
+            "low_support": false,
+            "warnings": []
+          }
+        },
+        {
+          "group": {
+            "sex": "Female",
+            "race": "Other"
+          },
+          "counts": {
+            "total": 22,
+            "actual_positive": 1,
+            "actual_negative": 21,
+            "predicted_positive": 0,
+            "predicted_negative": 22
+          },
+          "confusion_matrix": [
+            [
+              21,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.0028150991682661546,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.045454545454545456,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.0,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.9545454545454546,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.5,
+              "status": "defined"
+            },
+            "precision": {
+              "value": null,
+              "status": "no_predicted_positives"
+            },
+            "tpr": {
+              "value": 0.0,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 1.0,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.0,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 1.0,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.0,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.0,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 1.0,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": false,
+              "actual_positive": false,
+              "actual_negative": true
+            },
+            "low_support": true,
+            "warnings": [
+              "below_minimum_total",
+              "below_minimum_actual_positive"
+            ]
+          }
+        },
+        {
+          "group": {
+            "sex": "Female",
+            "race": "White"
+          },
+          "counts": {
+            "total": 2111,
+            "actual_positive": 257,
+            "actual_negative": 1854,
+            "predicted_positive": 192,
+            "predicted_negative": 1919
+          },
+          "confusion_matrix": [
+            [
+              1801,
+              53
+            ],
+            [
+              118,
+              139
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.2701215611004479,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.12174324964471814,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.09095215537659877,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.9189957366177167,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.7561345959309769,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.7239583333333334,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.5408560311284046,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.9714131607335491,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.028586839266450916,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.4591439688715953,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.6191536748329621,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.5408560311284046,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.9714131607335491,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": true,
+              "actual_negative": true
+            },
+            "low_support": false,
+            "warnings": []
+          }
+        },
+        {
+          "group": {
+            "sex": "Male",
+            "race": "Amer-Indian-Eskimo"
+          },
+          "counts": {
+            "total": 46,
+            "actual_positive": 6,
+            "actual_negative": 40,
+            "predicted_positive": 4,
+            "predicted_negative": 42
+          },
+          "confusion_matrix": [
+            [
+              38,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.005886116442738324,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.13043478260869565,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.08695652173913043,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.8695652173913043,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.6416666666666666,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.5,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.3333333333333333,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.95,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.05,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.6666666666666666,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.4,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.3333333333333333,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.95,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": false,
+              "actual_negative": true
+            },
+            "low_support": true,
+            "warnings": [
+              "below_minimum_actual_positive"
+            ]
+          }
+        },
+        {
+          "group": {
+            "sex": "Male",
+            "race": "Asian-Pac-Islander"
+          },
+          "counts": {
+            "total": 171,
+            "actual_positive": 58,
+            "actual_negative": 113,
+            "predicted_positive": 67,
+            "predicted_negative": 104
+          },
+          "confusion_matrix": [
+            [
+              90,
+              23
+            ],
+            [
+              14,
+              44
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.021880998080614205,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.3391812865497076,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.391812865497076,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.783625730994152,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.7775404333231615,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.6567164179104478,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.7586206896551724,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.7964601769911505,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.20353982300884957,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.2413793103448276,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.704,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.7586206896551724,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.7964601769911505,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": true,
+              "actual_negative": true
+            },
+            "low_support": false,
+            "warnings": []
+          }
+        },
+        {
+          "group": {
+            "sex": "Male",
+            "race": "Black"
+          },
+          "counts": {
+            "total": 393,
+            "actual_positive": 75,
+            "actual_negative": 318,
+            "predicted_positive": 56,
+            "predicted_negative": 337
+          },
+          "confusion_matrix": [
+            [
+              304,
+              14
+            ],
+            [
+              33,
+              42
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.050287907869481764,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.19083969465648856,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.14249363867684478,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.8804071246819338,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.7579874213836478,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.75,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.56,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.9559748427672956,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.0440251572327044,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.44,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.6412213740458015,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.56,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.9559748427672956,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": true,
+              "actual_negative": true
+            },
+            "low_support": false,
+            "warnings": []
+          }
+        },
+        {
+          "group": {
+            "sex": "Male",
+            "race": "Other"
+          },
+          "counts": {
+            "total": 43,
+            "actual_positive": 7,
+            "actual_negative": 36,
+            "predicted_positive": 4,
+            "predicted_negative": 39
+          },
+          "confusion_matrix": [
+            [
+              34,
+              2
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.0055022392834293025,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.16279069767441862,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.09302325581395349,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.8372093023255814,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.6150793650793651,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.5,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.2857142857142857,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.9444444444444444,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.05555555555555555,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.7142857142857143,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.36363636363636365,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.2857142857142857,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.9444444444444444,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": false,
+              "actual_negative": true
+            },
+            "low_support": true,
+            "warnings": [
+              "below_minimum_actual_positive"
+            ]
+          }
+        },
+        {
+          "group": {
+            "sex": "Male",
+            "race": "White"
+          },
+          "counts": {
+            "total": 4569,
+            "actual_positive": 1442,
+            "actual_negative": 3127,
+            "predicted_positive": 1154,
+            "predicted_negative": 3415
+          },
+          "confusion_matrix": [
+            [
+              2815,
+              312
+            ],
+            [
+              600,
+              842
+            ]
+          ],
+          "label_order": [
+            0,
+            1
+          ],
+          "rates": {
+            "population_share": {
+              "value": 0.5846449136276392,
+              "status": "defined"
+            },
+            "actual_positive_rate": {
+              "value": 0.31560516524403587,
+              "status": "defined"
+            },
+            "selection_rate": {
+              "value": 0.2525716787043117,
+              "status": "defined"
+            },
+            "accuracy": {
+              "value": 0.8003939592908733,
+              "status": "defined"
+            },
+            "balanced_accuracy": {
+              "value": 0.7420675455641814,
+              "status": "defined"
+            },
+            "precision": {
+              "value": 0.729636048526863,
+              "status": "defined"
+            },
+            "tpr": {
+              "value": 0.5839112343966713,
+              "status": "defined"
+            },
+            "tnr": {
+              "value": 0.9002238567316917,
+              "status": "defined"
+            },
+            "fpr": {
+              "value": 0.09977614326830828,
+              "status": "defined"
+            },
+            "fnr": {
+              "value": 0.4160887656033287,
+              "status": "defined"
+            },
+            "f1": {
+              "value": 0.6486902927580893,
+              "status": "defined"
+            },
+            "recall": {
+              "value": 0.5839112343966713,
+              "status": "defined"
+            },
+            "specificity": {
+              "value": 0.9002238567316917,
+              "status": "defined"
+            }
+          },
+          "support": {
+            "conditions": {
+              "total": true,
+              "actual_positive": true,
+              "actual_negative": true
+            },
+            "low_support": false,
+            "warnings": []
+          }
+        }
+      ],
+      "reconciliation": {
+        "counts": true,
+        "confusion": true,
+        "population_share": true
+      }
+    }
+  },
+  "pairwise_fairness": {
+    "sex": [
+      {
+        "reference": "Male",
+        "comparison": "Female",
+        "metrics": {
+          "spd": {
+            "value": -0.16315875919066197,
+            "status": "defined"
+          },
+          "dir": {
+            "value": 0.33695327588043833,
+            "status": "defined"
+          },
+          "eoppd": {
+            "value": -0.04464824209742069,
+            "status": "defined"
+          },
+          "fpr_difference": {
+            "value": -0.07071977686318975,
+            "status": "defined"
+          },
+          "eoddsd": {
+            "value": 0.07071977686318975,
+            "status": "defined"
+          }
+        },
+        "low_support_groups": []
+      }
+    ],
+    "race": [
+      {
+        "reference": "White",
+        "comparison": "Amer-Indian-Eskimo",
+        "metrics": {
+          "spd": {
+            "value": -0.13656194105295902,
+            "status": "defined"
+          },
+          "dir": {
+            "value": 0.3222631751606491,
+            "status": "defined"
+          },
+          "eoppd": {
+            "value": -0.24406513635471844,
+            "status": "defined"
+          },
+          "fpr_difference": {
+            "value": -0.04386669343505321,
+            "status": "defined"
+          },
+          "eoddsd": {
+            "value": 0.24406513635471844,
+            "status": "defined"
+          }
+        },
+        "low_support_groups": [
+          {
+            "race": "Amer-Indian-Eskimo"
+          }
+        ],
+        "primary": false
+      },
+      {
+        "reference": "White",
+        "comparison": "Asian-Pac-Islander",
+        "metrics": {
+          "spd": {
+            "value": 0.10714496932061801,
+            "status": "defined"
+          },
+          "dir": {
+            "value": 1.5317447214425917,
+            "status": "defined"
+          },
+          "eoppd": {
+            "value": 0.19183229954271752,
+            "status": "defined"
+          },
+          "fpr_difference": {
+            "value": 0.06717098006131164,
+            "status": "defined"
+          },
+          "eoddsd": {
+            "value": 0.19183229954271752,
+            "status": "defined"
+          }
+        },
+        "low_support_groups": [],
+        "primary": false
+      },
+      {
+        "reference": "White",
+        "comparison": "Black",
+        "metrics": {
+          "spd": {
+            "value": -0.10816367265469061,
+            "status": "defined"
+          },
+          "dir": {
+            "value": 0.46319960376423974,
+            "status": "defined"
+          },
+          "eoppd": {
+            "value": -0.027947920237502255,
+            "status": "defined"
+          },
+          "fpr_difference": {
+            "value": -0.04292944448387941,
+            "status": "defined"
+          },
+          "eoddsd": {
+            "value": 0.04292944448387941,
+            "status": "defined"
+          }
+        },
+        "low_support_groups": [],
+        "primary": true
+      },
+      {
+        "reference": "White",
+        "comparison": "Other",
+        "metrics": {
+          "spd": {
+            "value": -0.1399585444495624,
+            "status": "defined"
+          },
+          "dir": {
+            "value": 0.305406332152246,
+            "status": "defined"
+          },
+          "eoppd": {
+            "value": -0.32739846968805175,
+            "status": "defined"
+          },
+          "fpr_difference": {
+            "value": -0.03819073884268995,
+            "status": "defined"
+          },
+          "eoddsd": {
+            "value": 0.32739846968805175,
+            "status": "defined"
+          }
+        },
+        "low_support_groups": [
+          {
+            "race": "Other"
+          }
+        ],
+        "primary": false
+      }
+    ]
+  },
+  "multigroup_fairness": {
+    "sex": {
+      "metrics": {
+        "demographic_parity_difference": {
+          "value": 0.16315875919066197,
+          "status": "defined"
+        },
+        "demographic_parity_ratio": {
+          "value": 0.33695327588043833,
+          "status": "defined"
+        },
+        "tpr_difference": {
+          "value": 0.04464824209742069,
+          "status": "defined"
+        },
+        "fpr_difference": {
+          "value": 0.07071977686318975,
+          "status": "defined"
+        },
+        "equalized_odds_difference": {
+          "value": 0.07071977686318975,
+          "status": "defined"
+        },
+        "equalized_odds_ratio": {
+          "value": 0.27196694300047725,
+          "status": "defined"
+        }
+      },
+      "low_support_groups": []
+    },
+    "race": {
+      "metrics": {
+        "demographic_parity_difference": {
+          "value": 0.24710351377018042,
+          "status": "defined"
+        },
+        "demographic_parity_ratio": {
+          "value": 0.1993846153846154,
+          "status": "defined"
+        },
+        "tpr_difference": {
+          "value": 0.5192307692307693,
+          "status": "defined"
+        },
+        "fpr_difference": {
+          "value": 0.11103767349636484,
+          "status": "defined"
+        },
+        "equalized_odds_difference": {
+          "value": 0.5192307692307693,
+          "status": "defined"
+        },
+        "equalized_odds_ratio": {
+          "value": 0.20941176470588233,
+          "status": "defined"
+        }
+      },
+      "low_support_groups": [
+        {
+          "race": "Amer-Indian-Eskimo"
+        },
+        {
+          "race": "Other"
+        }
+      ]
+    },
+    "intersection": {
+      "metrics": {
+        "demographic_parity_difference": {
+          "value": 0.391812865497076,
+          "status": "defined"
+        },
+        "demographic_parity_ratio": {
+          "value": 0.0,
+          "status": "defined"
+        },
+        "tpr_difference": {
+          "value": 0.8571428571428571,
+          "status": "defined"
+        },
+        "fpr_difference": {
+          "value": 0.20353982300884957,
+          "status": "defined"
+        },
+        "equalized_odds_difference": {
+          "value": 0.8571428571428571,
+          "status": "defined"
+        },
+        "equalized_odds_ratio": {
+          "value": 0.0,
+          "status": "defined"
+        }
+      },
+      "low_support_groups": [
+        {
+          "sex": "Female",
+          "race": "Amer-Indian-Eskimo"
+        },
+        {
+          "sex": "Female",
+          "race": "Asian-Pac-Islander"
+        },
+        {
+          "sex": "Female",
+          "race": "Other"
+        },
+        {
+          "sex": "Male",
+          "race": "Amer-Indian-Eskimo"
+        },
+        {
+          "sex": "Male",
+          "race": "Other"
+        }
+      ]
+    }
+  },
+  "cross_verification": {
+    "sex": {
+      "groups": [
+        {
+          "group": {
+            "sex": "Female"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 2593.0,
+                "status": "defined"
+              },
+              "fairlearn": 2593.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.0829155418434246,
+                "status": "defined"
+              },
+              "fairlearn": 0.0829155418434246,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.5422535211267606,
+                "status": "defined"
+              },
+              "fairlearn": 0.5422535211267606,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.026418362927674317,
+                "status": "defined"
+              },
+              "fairlearn": 0.026418362927674317,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.9263401465483996,
+                "status": "defined"
+              },
+              "fairlearn": 0.9263401465483996,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.7162790697674418,
+                "status": "defined"
+              },
+              "fairlearn": 0.7162790697674418,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.6172344689378757,
+                "status": "defined"
+              },
+              "fairlearn": 0.6172344689378757,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.9735816370723257,
+                "status": "defined"
+              },
+              "fairlearn": 0.9735816370723257,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.7579175790995432,
+                "status": "defined"
+              },
+              "fairlearn": 0.7579175790995432,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "sex": "Male"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 5222.0,
+                "status": "defined"
+              },
+              "fairlearn": 5222.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.24607430103408656,
+                "status": "defined"
+              },
+              "fairlearn": 0.24607430103408656,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.5869017632241813,
+                "status": "defined"
+              },
+              "fairlearn": 0.5869017632241813,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.09713813979086407,
+                "status": "defined"
+              },
+              "fairlearn": 0.09713813979086407,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.8067790118728456,
+                "status": "defined"
+              },
+              "fairlearn": 0.8067790118728456,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.7252918287937743,
+                "status": "defined"
+              },
+              "fairlearn": 0.7252918287937743,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.6487991646362687,
+                "status": "defined"
+              },
+              "fairlearn": 0.6487991646362687,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.902861860209136,
+                "status": "defined"
+              },
+              "fairlearn": 0.902861860209136,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.7448818117166587,
+                "status": "defined"
+              },
+              "fairlearn": 0.7448818117166587,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        }
+      ],
+      "between_groups": {
+        "demographic_parity_difference": {
+          "manual": {
+            "value": 0.16315875919066197,
+            "status": "defined"
+          },
+          "fairlearn": 0.16315875919066197,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "demographic_parity_ratio": {
+          "manual": {
+            "value": 0.33695327588043833,
+            "status": "defined"
+          },
+          "fairlearn": 0.33695327588043833,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "tpr_difference": {
+          "manual": {
+            "value": 0.04464824209742069,
+            "status": "defined"
+          },
+          "fairlearn": 0.04464824209742069,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "fpr_difference": {
+          "manual": {
+            "value": 0.07071977686318975,
+            "status": "defined"
+          },
+          "fairlearn": 0.07071977686318975,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "equalized_odds_difference": {
+          "manual": {
+            "value": 0.07071977686318975,
+            "status": "defined"
+          },
+          "fairlearn": 0.07071977686318975,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "equalized_odds_ratio": {
+          "manual": {
+            "value": 0.27196694300047725,
+            "status": "defined"
+          },
+          "fairlearn": 0.27196694300047725,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        }
+      },
+      "absolute_tolerance": 1e-12,
+      "status": "all_defined_comparisons_matched"
+    },
+    "race": {
+      "groups": [
+        {
+          "group": {
+            "race": "Amer-Indian-Eskimo"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 77.0,
+                "status": "defined"
+              },
+              "fairlearn": 77.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.06493506493506493,
+                "status": "defined"
+              },
+              "fairlearn": 0.06493506493506493,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.3333333333333333,
+                "status": "defined"
+              },
+              "fairlearn": 0.3333333333333333,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.029411764705882353,
+                "status": "defined"
+              },
+              "fairlearn": 0.029411764705882353,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.8961038961038961,
+                "status": "defined"
+              },
+              "fairlearn": 0.8961038961038961,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.6,
+                "status": "defined"
+              },
+              "fairlearn": 0.6,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.42857142857142855,
+                "status": "defined"
+              },
+              "fairlearn": 0.42857142857142855,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.9705882352941176,
+                "status": "defined"
+              },
+              "fairlearn": 0.9705882352941176,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.6519607843137255,
+                "status": "defined"
+              },
+              "fairlearn": 0.6519607843137255,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "race": "Asian-Pac-Islander"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 243.0,
+                "status": "defined"
+              },
+              "fairlearn": 243.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.30864197530864196,
+                "status": "defined"
+              },
+              "fairlearn": 0.30864197530864196,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.7692307692307693,
+                "status": "defined"
+              },
+              "fairlearn": 0.7692307692307693,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.1404494382022472,
+                "status": "defined"
+              },
+              "fairlearn": 0.1404494382022472,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.8353909465020576,
+                "status": "defined"
+              },
+              "fairlearn": 0.8353909465020576,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.6666666666666666,
+                "status": "defined"
+              },
+              "fairlearn": 0.6666666666666666,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.7142857142857143,
+                "status": "defined"
+              },
+              "fairlearn": 0.7142857142857143,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.8595505617977528,
+                "status": "defined"
+              },
+              "fairlearn": 0.8595505617977528,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.814390665514261,
+                "status": "defined"
+              },
+              "fairlearn": 0.814390665514261,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "race": "Black"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 750.0,
+                "status": "defined"
+              },
+              "fairlearn": 750.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.09333333333333334,
+                "status": "defined"
+              },
+              "fairlearn": 0.09333333333333334,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.5494505494505495,
+                "status": "defined"
+              },
+              "fairlearn": 0.5494505494505495,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.030349013657056147,
+                "status": "defined"
+              },
+              "fairlearn": 0.030349013657056147,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.9186666666666666,
+                "status": "defined"
+              },
+              "fairlearn": 0.9186666666666666,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.7142857142857143,
+                "status": "defined"
+              },
+              "fairlearn": 0.7142857142857143,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.6211180124223602,
+                "status": "defined"
+              },
+              "fairlearn": 0.6211180124223602,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.9696509863429439,
+                "status": "defined"
+              },
+              "fairlearn": 0.9696509863429439,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.7595507678967467,
+                "status": "defined"
+              },
+              "fairlearn": 0.7595507678967467,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "race": "Other"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 65.0,
+                "status": "defined"
+              },
+              "fairlearn": 65.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.06153846153846154,
+                "status": "defined"
+              },
+              "fairlearn": 0.06153846153846154,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.25,
+                "status": "defined"
+              },
+              "fairlearn": 0.25,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.03508771929824561,
+                "status": "defined"
+              },
+              "fairlearn": 0.03508771929824561,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.8769230769230769,
+                "status": "defined"
+              },
+              "fairlearn": 0.8769230769230769,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.5,
+                "status": "defined"
+              },
+              "fairlearn": 0.5,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.3333333333333333,
+                "status": "defined"
+              },
+              "fairlearn": 0.3333333333333333,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.9649122807017544,
+                "status": "defined"
+              },
+              "fairlearn": 0.9649122807017544,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.6074561403508771,
+                "status": "defined"
+              },
+              "fairlearn": 0.6074561403508771,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "race": "White"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 6680.0,
+                "status": "defined"
+              },
+              "fairlearn": 6680.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.20149700598802395,
+                "status": "defined"
+              },
+              "fairlearn": 0.20149700598802395,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.5773984696880518,
+                "status": "defined"
+              },
+              "fairlearn": 0.5773984696880518,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.07327845814093556,
+                "status": "defined"
+              },
+              "fairlearn": 0.07327845814093556,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.837874251497006,
+                "status": "defined"
+              },
+              "fairlearn": 0.837874251497006,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.7288261515601783,
+                "status": "defined"
+              },
+              "fairlearn": 0.7288261515601783,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.6443349753694582,
+                "status": "defined"
+              },
+              "fairlearn": 0.6443349753694582,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.9267215418590644,
+                "status": "defined"
+              },
+              "fairlearn": 0.9267215418590644,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.752060005773558,
+                "status": "defined"
+              },
+              "fairlearn": 0.752060005773558,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        }
+      ],
+      "between_groups": {
+        "demographic_parity_difference": {
+          "manual": {
+            "value": 0.24710351377018042,
+            "status": "defined"
+          },
+          "fairlearn": 0.24710351377018042,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "demographic_parity_ratio": {
+          "manual": {
+            "value": 0.1993846153846154,
+            "status": "defined"
+          },
+          "fairlearn": 0.1993846153846154,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "tpr_difference": {
+          "manual": {
+            "value": 0.5192307692307693,
+            "status": "defined"
+          },
+          "fairlearn": 0.5192307692307693,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "fpr_difference": {
+          "manual": {
+            "value": 0.11103767349636484,
+            "status": "defined"
+          },
+          "fairlearn": 0.11103767349636484,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "equalized_odds_difference": {
+          "manual": {
+            "value": 0.5192307692307693,
+            "status": "defined"
+          },
+          "fairlearn": 0.5192307692307693,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "equalized_odds_ratio": {
+          "manual": {
+            "value": 0.20941176470588233,
+            "status": "defined"
+          },
+          "fairlearn": 0.20941176470588233,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        }
+      },
+      "absolute_tolerance": 1e-12,
+      "status": "all_defined_comparisons_matched"
+    },
+    "intersection": {
+      "groups": [
+        {
+          "group": {
+            "sex": "Female",
+            "race": "Amer-Indian-Eskimo"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 31.0,
+                "status": "defined"
+              },
+              "fairlearn": 31.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.03225806451612903,
+                "status": "defined"
+              },
+              "fairlearn": 0.03225806451612903,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.3333333333333333,
+                "status": "defined"
+              },
+              "fairlearn": 0.3333333333333333,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.0,
+                "status": "defined"
+              },
+              "fairlearn": 0.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.9354838709677419,
+                "status": "defined"
+              },
+              "fairlearn": 0.9354838709677419,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 1.0,
+                "status": "defined"
+              },
+              "fairlearn": 1.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.5,
+                "status": "defined"
+              },
+              "fairlearn": 0.5,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 1.0,
+                "status": "defined"
+              },
+              "fairlearn": 1.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.6666666666666666,
+                "status": "defined"
+              },
+              "fairlearn": 0.6666666666666666,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "sex": "Female",
+            "race": "Asian-Pac-Islander"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 72.0,
+                "status": "defined"
+              },
+              "fairlearn": 72.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.1111111111111111,
+                "status": "defined"
+              },
+              "fairlearn": 0.1111111111111111,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.8571428571428571,
+                "status": "defined"
+              },
+              "fairlearn": 0.8571428571428571,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.03076923076923077,
+                "status": "defined"
+              },
+              "fairlearn": 0.03076923076923077,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.9583333333333334,
+                "status": "defined"
+              },
+              "fairlearn": 0.9583333333333334,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.75,
+                "status": "defined"
+              },
+              "fairlearn": 0.75,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.8,
+                "status": "defined"
+              },
+              "fairlearn": 0.8,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.9692307692307692,
+                "status": "defined"
+              },
+              "fairlearn": 0.9692307692307692,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.9131868131868132,
+                "status": "defined"
+              },
+              "fairlearn": 0.9131868131868132,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "sex": "Female",
+            "race": "Black"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 357.0,
+                "status": "defined"
+              },
+              "fairlearn": 357.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.0392156862745098,
+                "status": "defined"
+              },
+              "fairlearn": 0.0392156862745098,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.5,
+                "status": "defined"
+              },
+              "fairlearn": 0.5,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.017595307917888565,
+                "status": "defined"
+              },
+              "fairlearn": 0.017595307917888565,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.9607843137254902,
+                "status": "defined"
+              },
+              "fairlearn": 0.9607843137254902,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.5714285714285714,
+                "status": "defined"
+              },
+              "fairlearn": 0.5714285714285714,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.5333333333333333,
+                "status": "defined"
+              },
+              "fairlearn": 0.5333333333333333,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.9824046920821115,
+                "status": "defined"
+              },
+              "fairlearn": 0.9824046920821115,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.7412023460410557,
+                "status": "defined"
+              },
+              "fairlearn": 0.7412023460410557,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "sex": "Female",
+            "race": "Other"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 22.0,
+                "status": "defined"
+              },
+              "fairlearn": 22.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.0,
+                "status": "defined"
+              },
+              "fairlearn": 0.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.0,
+                "status": "defined"
+              },
+              "fairlearn": 0.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.0,
+                "status": "defined"
+              },
+              "fairlearn": 0.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.9545454545454546,
+                "status": "defined"
+              },
+              "fairlearn": 0.9545454545454546,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": null,
+                "status": "no_predicted_positives"
+              },
+              "fairlearn": null,
+              "status": "not_applicable",
+              "absolute_discrepancy": null,
+              "reason": "no_predicted_positives"
+            },
+            "f1": {
+              "manual": {
+                "value": 0.0,
+                "status": "defined"
+              },
+              "fairlearn": 0.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 1.0,
+                "status": "defined"
+              },
+              "fairlearn": 1.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.5,
+                "status": "defined"
+              },
+              "fairlearn": 0.5,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "sex": "Female",
+            "race": "White"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 2111.0,
+                "status": "defined"
+              },
+              "fairlearn": 2111.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.09095215537659877,
+                "status": "defined"
+              },
+              "fairlearn": 0.09095215537659877,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.5408560311284046,
+                "status": "defined"
+              },
+              "fairlearn": 0.5408560311284046,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.028586839266450916,
+                "status": "defined"
+              },
+              "fairlearn": 0.028586839266450916,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.9189957366177167,
+                "status": "defined"
+              },
+              "fairlearn": 0.9189957366177167,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.7239583333333334,
+                "status": "defined"
+              },
+              "fairlearn": 0.7239583333333334,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.6191536748329621,
+                "status": "defined"
+              },
+              "fairlearn": 0.6191536748329621,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.9714131607335491,
+                "status": "defined"
+              },
+              "fairlearn": 0.9714131607335491,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.7561345959309769,
+                "status": "defined"
+              },
+              "fairlearn": 0.7561345959309769,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "sex": "Male",
+            "race": "Amer-Indian-Eskimo"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 46.0,
+                "status": "defined"
+              },
+              "fairlearn": 46.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.08695652173913043,
+                "status": "defined"
+              },
+              "fairlearn": 0.08695652173913043,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.3333333333333333,
+                "status": "defined"
+              },
+              "fairlearn": 0.3333333333333333,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.05,
+                "status": "defined"
+              },
+              "fairlearn": 0.05,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.8695652173913043,
+                "status": "defined"
+              },
+              "fairlearn": 0.8695652173913043,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.5,
+                "status": "defined"
+              },
+              "fairlearn": 0.5,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.4,
+                "status": "defined"
+              },
+              "fairlearn": 0.4,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.95,
+                "status": "defined"
+              },
+              "fairlearn": 0.95,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.6416666666666666,
+                "status": "defined"
+              },
+              "fairlearn": 0.6416666666666666,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "sex": "Male",
+            "race": "Asian-Pac-Islander"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 171.0,
+                "status": "defined"
+              },
+              "fairlearn": 171.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.391812865497076,
+                "status": "defined"
+              },
+              "fairlearn": 0.391812865497076,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.7586206896551724,
+                "status": "defined"
+              },
+              "fairlearn": 0.7586206896551724,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.20353982300884957,
+                "status": "defined"
+              },
+              "fairlearn": 0.20353982300884957,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.783625730994152,
+                "status": "defined"
+              },
+              "fairlearn": 0.783625730994152,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.6567164179104478,
+                "status": "defined"
+              },
+              "fairlearn": 0.6567164179104478,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.704,
+                "status": "defined"
+              },
+              "fairlearn": 0.704,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.7964601769911505,
+                "status": "defined"
+              },
+              "fairlearn": 0.7964601769911505,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.7775404333231615,
+                "status": "defined"
+              },
+              "fairlearn": 0.7775404333231615,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "sex": "Male",
+            "race": "Black"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 393.0,
+                "status": "defined"
+              },
+              "fairlearn": 393.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.14249363867684478,
+                "status": "defined"
+              },
+              "fairlearn": 0.14249363867684478,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.56,
+                "status": "defined"
+              },
+              "fairlearn": 0.56,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.0440251572327044,
+                "status": "defined"
+              },
+              "fairlearn": 0.0440251572327044,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.8804071246819338,
+                "status": "defined"
+              },
+              "fairlearn": 0.8804071246819338,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.75,
+                "status": "defined"
+              },
+              "fairlearn": 0.75,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.6412213740458015,
+                "status": "defined"
+              },
+              "fairlearn": 0.6412213740458015,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.9559748427672956,
+                "status": "defined"
+              },
+              "fairlearn": 0.9559748427672956,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.7579874213836478,
+                "status": "defined"
+              },
+              "fairlearn": 0.7579874213836478,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "sex": "Male",
+            "race": "Other"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 43.0,
+                "status": "defined"
+              },
+              "fairlearn": 43.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.09302325581395349,
+                "status": "defined"
+              },
+              "fairlearn": 0.09302325581395349,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.2857142857142857,
+                "status": "defined"
+              },
+              "fairlearn": 0.2857142857142857,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.05555555555555555,
+                "status": "defined"
+              },
+              "fairlearn": 0.05555555555555555,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.8372093023255814,
+                "status": "defined"
+              },
+              "fairlearn": 0.8372093023255814,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.5,
+                "status": "defined"
+              },
+              "fairlearn": 0.5,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.36363636363636365,
+                "status": "defined"
+              },
+              "fairlearn": 0.36363636363636365,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.9444444444444444,
+                "status": "defined"
+              },
+              "fairlearn": 0.9444444444444444,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.6150793650793651,
+                "status": "defined"
+              },
+              "fairlearn": 0.6150793650793651,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        },
+        {
+          "group": {
+            "sex": "Male",
+            "race": "White"
+          },
+          "metrics": {
+            "support": {
+              "manual": {
+                "value": 4569.0,
+                "status": "defined"
+              },
+              "fairlearn": 4569.0,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "selection_rate": {
+              "manual": {
+                "value": 0.2525716787043117,
+                "status": "defined"
+              },
+              "fairlearn": 0.2525716787043117,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tpr": {
+              "manual": {
+                "value": 0.5839112343966713,
+                "status": "defined"
+              },
+              "fairlearn": 0.5839112343966713,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "fpr": {
+              "manual": {
+                "value": 0.09977614326830828,
+                "status": "defined"
+              },
+              "fairlearn": 0.09977614326830828,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "accuracy": {
+              "manual": {
+                "value": 0.8003939592908733,
+                "status": "defined"
+              },
+              "fairlearn": 0.8003939592908733,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "precision": {
+              "manual": {
+                "value": 0.729636048526863,
+                "status": "defined"
+              },
+              "fairlearn": 0.729636048526863,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "f1": {
+              "manual": {
+                "value": 0.6486902927580893,
+                "status": "defined"
+              },
+              "fairlearn": 0.6486902927580893,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "tnr": {
+              "manual": {
+                "value": 0.9002238567316917,
+                "status": "defined"
+              },
+              "fairlearn": 0.9002238567316917,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            },
+            "balanced_accuracy": {
+              "manual": {
+                "value": 0.7420675455641814,
+                "status": "defined"
+              },
+              "fairlearn": 0.7420675455641814,
+              "status": "matched",
+              "absolute_discrepancy": 0.0
+            }
+          }
+        }
+      ],
+      "between_groups": {
+        "demographic_parity_difference": {
+          "manual": {
+            "value": 0.391812865497076,
+            "status": "defined"
+          },
+          "fairlearn": 0.391812865497076,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "demographic_parity_ratio": {
+          "manual": {
+            "value": 0.0,
+            "status": "defined"
+          },
+          "fairlearn": 0.0,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "tpr_difference": {
+          "manual": {
+            "value": 0.8571428571428571,
+            "status": "defined"
+          },
+          "fairlearn": 0.8571428571428571,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "fpr_difference": {
+          "manual": {
+            "value": 0.20353982300884957,
+            "status": "defined"
+          },
+          "fairlearn": 0.20353982300884957,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "equalized_odds_difference": {
+          "manual": {
+            "value": 0.8571428571428571,
+            "status": "defined"
+          },
+          "fairlearn": 0.8571428571428571,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        },
+        "equalized_odds_ratio": {
+          "manual": {
+            "value": 0.0,
+            "status": "defined"
+          },
+          "fairlearn": 0.0,
+          "status": "matched",
+          "absolute_discrepancy": 0.0
+        }
+      },
+      "absolute_tolerance": 1e-12,
+      "status": "all_defined_comparisons_matched"
+    }
+  },
+  "figures": {
+    "outputs/figures/baseline_fairness_sex_outcomes.png": {
+      "sha256": "719bc73bcb8c91b7159dfbd6a1ce986bfdd2df1f6d5bde0617754b0da8d7aced",
+      "bytes": 26639,
+      "semantics": "Actual positive and predicted positive rates by sex, with group support.",
+      "format": "PNG",
+      "verified": true
+    },
+    "outputs/figures/baseline_fairness_race_outcomes.png": {
+      "sha256": "4085e7fe01214cb3a134f648ad575bea225540b5daa7a30946a09b0e45b8222e",
+      "bytes": 35437,
+      "semantics": "Actual positive and predicted positive rates by race, with group support.",
+      "format": "PNG",
+      "verified": true
+    },
+    "outputs/figures/baseline_fairness_group_errors.png": {
+      "sha256": "748f0bf58521dfb09319a3cce6ca097622450b789ef300e0b487f51b66dcaf0e",
+      "bytes": 56397,
+      "semantics": "TPR and FPR by sex and race with actual-class denominators and undefined markers.",
+      "format": "PNG",
+      "verified": true
+    },
+    "outputs/figures/baseline_fairness_intersectional.png": {
+      "sha256": "7a0d5f07ebb1b65315948f043bfb82fbd88b4d020fd8a79951bab2df696113ed",
+      "bytes": 55874,
+      "semantics": "Sex by race selection rates, with unobserved cells distinguished from zero.",
+      "format": "PNG",
+      "verified": true
+    }
+  },
+  "verification": {
+    "input_integrity": true,
+    "predictive_baseline_reproduction": true,
+    "feature_ordering": true,
+    "matrix_validity": true,
+    "input_frame_preserved": true,
+    "record_and_audit_alignment": true,
+    "preprocessor_state_preserved": true,
+    "classifier_state_preserved": true,
+    "no_refit": true,
+    "group_reconciliation": true,
+    "fairlearn_verification": true,
+    "aggregate_only": true,
+    "runtime_warnings": [],
+    "warning_scope": "Validation load through figure generation; import warnings are separate."
+  },
+  "limitations": [
+    "Historical income labels may encode bias. Observed disparities do not identify causes.",
+    "Excluding sensitive attributes does not guarantee fairness.",
+    "Small groups may yield unstable estimates. Support thresholds are descriptive heuristics.",
+    "No statistical inference or legal compliance determination.",
+    "Validation is a development partition. The protected final test remains reserved.",
+    "Trusted local Joblib artefacts and compatible dependencies are required.",
+    "Publication assumes stable filesystem paths and is not crash-atomic."
+  ]
+}

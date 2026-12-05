@@ -1,0 +1,852 @@
+{
+  "metadata": {
+    "schema_version": 1,
+    "task": "MIN-TASK-006",
+    "stage": "S06",
+    "phase": "B02",
+    "execution_mode": "production",
+    "execution_started_utc": "2026-12-02T15:01:27.168797+00:00"
+  },
+  "provenance": {
+    "accepted_checkpoint": "016d6aeee27b81e9aca75bb952a80fb17cba965c",
+    "source_checkout_head": "016d6aeee27b81e9aca75bb952a80fb17cba965c",
+    "head_verified": true,
+    "source_fingerprints": {
+      "src/baseline_runner.py": {
+        "sha256": "e82f1a4dce28b8e400d0c81fe35b44c0c39c7bf410dea728c1dc5fc86515b790",
+        "bytes": 33928
+      },
+      "src/baseline_model.py": {
+        "sha256": "98aaaa8fdd96a2ba1a44fd6bbc439cc59690bffe9be80777d68e8d2f599c3e8e",
+        "bytes": 9720
+      },
+      "src/preprocessing.py": {
+        "sha256": "8576e9d2a87b58e83bcb44e1172115fd50d4c05af8fac637a4e7f556d3192adb",
+        "bytes": 10336
+      },
+      "src/preprocessing_runner.py": {
+        "sha256": "0e0204fdbb0c6356d3a2ac4e3d3ce9919d0c5bf4f87ca0e340fbd8566078eecd",
+        "bytes": 22254
+      },
+      "src/eda.py": {
+        "sha256": "1328e5cc94dc3cd64f98a262b1012a3d2a835d2c05e52e76a49d0df7039a269e",
+        "bytes": 26775
+      }
+    },
+    "reference_semantics": "Assignment SHA-256 is declared by the pinned summary. File identities are recomputed."
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.5.2",
+    "joblib": "1.4.2",
+    "dependency_lock": {
+      "path": "requirements-lock.txt",
+      "sha256": "4ea257cd8da035dd1d605dbf69eb99e9194a238ac475b7ee529759e34507e3e7",
+      "bytes": 383,
+      "verification": "installed_versions_match_lock",
+      "packages_checked": 22
+    }
+  },
+  "input_fingerprints": {
+    "files": {
+      "configs/config.json": {
+        "sha256": "fdd02a2c6d7fee92b51e192cc78bbd14847746341b2cc0ec97d8be4fd9f99e86",
+        "bytes": 7145
+      },
+      "outputs/metrics/data_manifest.json": {
+        "sha256": "2fa17bea7ac1a0218a6d527d6322608e6e9a69754ed62323f89a2d6a9a9013d0",
+        "bytes": 2869
+      },
+      "src/data_loader.py": {
+        "sha256": "809609fe6b49347d61616abdf1b2c3dd9e238efd2e9652aa94e2efb9a597b0f8",
+        "bytes": 73372
+      },
+      "src/splitter.py": {
+        "sha256": "d73839ce6d0394b39d0b1afdb1f44feaecab70c4f7b98ca02a1b9f1ece4624f9",
+        "bytes": 8279
+      },
+      "src/split_persistence.py": {
+        "sha256": "bacaf34d22e034d701b30d68593f952dbef3b1415ccb469f808a2b96ec111f34",
+        "bytes": 9184
+      },
+      "src/splitter_v21.py": {
+        "sha256": "dded9294fe565b8e033045233d5b3e3d589febc2bb7f03571af527943f2501a3",
+        "bytes": 10563
+      },
+      "src/split_persistence_v21.py": {
+        "sha256": "7adb1db6c525eb5319ad4a6ff81d777cd0d25a0fbba055280a278c308c0c2135",
+        "bytes": 8036
+      },
+      "data/processed/train.csv": {
+        "sha256": "78a0d54684ab204f6b28627d3f03de3b00a01a2f982bb79c1b922ea237689c44",
+        "bytes": 4335954
+      },
+      "outputs/metrics/split_summary.json": {
+        "sha256": "dd4bb7480d74c170f9a4e2f30146488490eef9665bd3efc761bd351d45527164",
+        "bytes": 12348
+      },
+      "src/eda.py": {
+        "sha256": "1328e5cc94dc3cd64f98a262b1012a3d2a835d2c05e52e76a49d0df7039a269e",
+        "bytes": 26775
+      },
+      "data/processed/validation.csv": {
+        "sha256": "dd114a24e7472549d794612997946a9661a92b6eb7589b7e5f94d9d96b1609a3",
+        "bytes": 1084725
+      }
+    },
+    "declared_references": {
+      "split_summary_sha256": "dd4bb7480d74c170f9a4e2f30146488490eef9665bd3efc761bd351d45527164",
+      "training_sha256": "78a0d54684ab204f6b28627d3f03de3b00a01a2f982bb79c1b922ea237689c44",
+      "validation": {
+        "sha256": "dd114a24e7472549d794612997946a9661a92b6eb7589b7e5f94d9d96b1609a3",
+        "bytes": 1084725
+      }
+    },
+    "assignment_sha256": "cfc6c9123969129697759538a5e7e236df545d729b2caf6fe66d4f7c3a81b94d",
+    "assignment_file_rehashed": false,
+    "record_scope": [
+      "data/processed/train.csv",
+      "data/processed/validation.csv"
+    ]
+  },
+  "preprocessing": {
+    "artefacts": {
+      "artifacts/preprocessing/preprocessor.joblib": {
+        "sha256": "51dcc89163eb503527f5c1aa4ef813b2ade9eedf0033598a1ed4ad74da623692",
+        "bytes": 6957
+      },
+      "outputs/metrics/preprocessing_summary.json": {
+        "sha256": "ffbc3a76550f01bee5c67a4164e5d3c7a72a2213283ac9d930771d54fc3a0bb7",
+        "bytes": 16388
+      }
+    },
+    "ordered_features": [
+      "numerical__age",
+      "numerical__capital-gain",
+      "numerical__capital-loss",
+      "numerical__hours-per-week",
+      "categorical__workclass_Federal-gov",
+      "categorical__workclass_Local-gov",
+      "categorical__workclass_Missing",
+      "categorical__workclass_Never-worked",
+      "categorical__workclass_Private",
+      "categorical__workclass_Self-emp-inc",
+      "categorical__workclass_Self-emp-not-inc",
+      "categorical__workclass_State-gov",
+      "categorical__workclass_Without-pay",
+      "categorical__education_10th",
+      "categorical__education_11th",
+      "categorical__education_12th",
+      "categorical__education_1st-4th",
+      "categorical__education_5th-6th",
+      "categorical__education_7th-8th",
+      "categorical__education_9th",
+      "categorical__education_Assoc-acdm",
+      "categorical__education_Assoc-voc",
+      "categorical__education_Bachelors",
+      "categorical__education_Doctorate",
+      "categorical__education_HS-grad",
+      "categorical__education_Masters",
+      "categorical__education_Preschool",
+      "categorical__education_Prof-school",
+      "categorical__education_Some-college",
+      "categorical__marital-status_Divorced",
+      "categorical__marital-status_Married-AF-spouse",
+      "categorical__marital-status_Married-civ-spouse",
+      "categorical__marital-status_Married-spouse-absent",
+      "categorical__marital-status_Never-married",
+      "categorical__marital-status_Separated",
+      "categorical__marital-status_Widowed",
+      "categorical__occupation_Adm-clerical",
+      "categorical__occupation_Armed-Forces",
+      "categorical__occupation_Craft-repair",
+      "categorical__occupation_Exec-managerial",
+      "categorical__occupation_Farming-fishing",
+      "categorical__occupation_Handlers-cleaners",
+      "categorical__occupation_Machine-op-inspct",
+      "categorical__occupation_Missing",
+      "categorical__occupation_Other-service",
+      "categorical__occupation_Priv-house-serv",
+      "categorical__occupation_Prof-specialty",
+      "categorical__occupation_Protective-serv",
+      "categorical__occupation_Sales",
+      "categorical__occupation_Tech-support",
+      "categorical__occupation_Transport-moving",
+      "categorical__relationship_Husband",
+      "categorical__relationship_Not-in-family",
+      "categorical__relationship_Other-relative",
+      "categorical__relationship_Own-child",
+      "categorical__relationship_Unmarried",
+      "categorical__relationship_Wife",
+      "categorical__native-country_Cambodia",
+      "categorical__native-country_Canada",
+      "categorical__native-country_China",
+      "categorical__native-country_Columbia",
+      "categorical__native-country_Cuba",
+      "categorical__native-country_Dominican-Republic",
+      "categorical__native-country_Ecuador",
+      "categorical__native-country_El-Salvador",
+      "categorical__native-country_England",
+      "categorical__native-country_France",
+      "categorical__native-country_Germany",
+      "categorical__native-country_Greece",
+      "categorical__native-country_Guatemala",
+      "categorical__native-country_Haiti",
+      "categorical__native-country_Holand-Netherlands",
+      "categorical__native-country_Honduras",
+      "categorical__native-country_Hong",
+      "categorical__native-country_Hungary",
+      "categorical__native-country_India",
+      "categorical__native-country_Iran",
+      "categorical__native-country_Ireland",
+      "categorical__native-country_Italy",
+      "categorical__native-country_Jamaica",
+      "categorical__native-country_Japan",
+      "categorical__native-country_Laos",
+      "categorical__native-country_Mexico",
+      "categorical__native-country_Missing",
+      "categorical__native-country_Nicaragua",
+      "categorical__native-country_Outlying-US(Guam-USVI-etc)",
+      "categorical__native-country_Peru",
+      "categorical__native-country_Philippines",
+      "categorical__native-country_Poland",
+      "categorical__native-country_Portugal",
+      "categorical__native-country_Puerto-Rico",
+      "categorical__native-country_Scotland",
+      "categorical__native-country_South",
+      "categorical__native-country_Taiwan",
+      "categorical__native-country_Thailand",
+      "categorical__native-country_Trinadad&Tobago",
+      "categorical__native-country_United-States",
+      "categorical__native-country_Vietnam",
+      "categorical__native-country_Yugoslavia"
+    ],
+    "learned": {
+      "numerical": {
+        "medians": [
+          37.0,
+          0.0,
+          0.0,
+          40.0
+        ],
+        "means": [
+          38.53981253399021,
+          1074.0077737611568,
+          89.41053776512365,
+          40.399884833168045
+        ],
+        "variances": [
+          186.60408852815027,
+          55154938.969292395,
+          165319.51241462815,
+          152.56289195385006
+        ],
+        "scales": [
+          13.660310703938995,
+          7426.637123846323,
+          406.5950226141832,
+          12.351635193521952
+        ],
+        "samples_seen": 31259
+      },
+      "categorical": {
+        "imputation_values": [
+          "Missing",
+          "Missing",
+          "Missing",
+          "Missing",
+          "Missing",
+          "Missing"
+        ],
+        "vocabularies": {
+          "workclass": [
+            "Federal-gov",
+            "Local-gov",
+            "Missing",
+            "Never-worked",
+            "Private",
+            "Self-emp-inc",
+            "Self-emp-not-inc",
+            "State-gov",
+            "Without-pay"
+          ],
+          "education": [
+            "10th",
+            "11th",
+            "12th",
+            "1st-4th",
+            "5th-6th",
+            "7th-8th",
+            "9th",
+            "Assoc-acdm",
+            "Assoc-voc",
+            "Bachelors",
+            "Doctorate",
+            "HS-grad",
+            "Masters",
+            "Preschool",
+            "Prof-school",
+            "Some-college"
+          ],
+          "marital-status": [
+            "Divorced",
+            "Married-AF-spouse",
+            "Married-civ-spouse",
+            "Married-spouse-absent",
+            "Never-married",
+            "Separated",
+            "Widowed"
+          ],
+          "occupation": [
+            "Adm-clerical",
+            "Armed-Forces",
+            "Craft-repair",
+            "Exec-managerial",
+            "Farming-fishing",
+            "Handlers-cleaners",
+            "Machine-op-inspct",
+            "Missing",
+            "Other-service",
+            "Priv-house-serv",
+            "Prof-specialty",
+            "Protective-serv",
+            "Sales",
+            "Tech-support",
+            "Transport-moving"
+          ],
+          "relationship": [
+            "Husband",
+            "Not-in-family",
+            "Other-relative",
+            "Own-child",
+            "Unmarried",
+            "Wife"
+          ],
+          "native-country": [
+            "Cambodia",
+            "Canada",
+            "China",
+            "Columbia",
+            "Cuba",
+            "Dominican-Republic",
+            "Ecuador",
+            "El-Salvador",
+            "England",
+            "France",
+            "Germany",
+            "Greece",
+            "Guatemala",
+            "Haiti",
+            "Holand-Netherlands",
+            "Honduras",
+            "Hong",
+            "Hungary",
+            "India",
+            "Iran",
+            "Ireland",
+            "Italy",
+            "Jamaica",
+            "Japan",
+            "Laos",
+            "Mexico",
+            "Missing",
+            "Nicaragua",
+            "Outlying-US(Guam-USVI-etc)",
+            "Peru",
+            "Philippines",
+            "Poland",
+            "Portugal",
+            "Puerto-Rico",
+            "Scotland",
+            "South",
+            "Taiwan",
+            "Thailand",
+            "Trinadad&Tobago",
+            "United-States",
+            "Vietnam",
+            "Yugoslavia"
+          ]
+        }
+      }
+    },
+    "feature_widths": {
+      "age": 1,
+      "capital-gain": 1,
+      "capital-loss": 1,
+      "hours-per-week": 1,
+      "workclass": 9,
+      "education": 16,
+      "marital-status": 7,
+      "occupation": 15,
+      "relationship": 6,
+      "native-country": 42
+    },
+    "transform_only": true,
+    "fitted_state_unchanged": true,
+    "validation_unknown_counts": {
+      "workclass": 0,
+      "education": 0,
+      "marital-status": 0,
+      "occupation": 0,
+      "relationship": 0,
+      "native-country": 0
+    }
+  },
+  "model_contract": {
+    "parameters": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 1000,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "sample_weight": null,
+    "convergence_warning_blocks_publication": true
+  },
+  "training": {
+    "observed": {
+      "rows": 31259,
+      "fields": 18,
+      "predictors": 10,
+      "unique_record_ids": 31259,
+      "targets": {
+        "0": 23779,
+        "1": 7480
+      },
+      "distinct_profiles": 25093,
+      "missing_by_predictor": {
+        "age": 0,
+        "capital-gain": 0,
+        "capital-loss": 0,
+        "hours-per-week": 0,
+        "workclass": 1826,
+        "education": 0,
+        "marital-status": 0,
+        "occupation": 1833,
+        "relationship": 0,
+        "native-country": 551
+      },
+      "rows_with_missing_predictors": 2355,
+      "missing_target_or_sensitive": {
+        "income": 0,
+        "sex": 0,
+        "race": 0
+      }
+    },
+    "reference": {
+      "rows": 31259,
+      "fields": 18,
+      "predictors": 10,
+      "unique_record_ids": 31259,
+      "targets": {
+        "0": 23779,
+        "1": 7480
+      },
+      "distinct_profiles": 25093,
+      "missing_by_predictor": {
+        "age": 0,
+        "capital-gain": 0,
+        "capital-loss": 0,
+        "hours-per-week": 0,
+        "workclass": 1826,
+        "education": 0,
+        "marital-status": 0,
+        "occupation": 1833,
+        "relationship": 0,
+        "native-country": 551
+      },
+      "rows_with_missing_predictors": 2355,
+      "missing_target_or_sensitive": {
+        "income": 0,
+        "sex": 0,
+        "race": 0
+      }
+    },
+    "fit_count": 1,
+    "fit_seconds": 0.18871119999676012,
+    "iterations": [
+      64
+    ],
+    "convergence": "no_convergence_warning",
+    "warnings": []
+  },
+  "validation": {
+    "observed": {
+      "rows": 7815,
+      "distinct_profiles": 6345,
+      "unique_record_ids": 7815,
+      "actual_counts": {
+        "0": 5943,
+        "1": 1872
+      },
+      "record_id_overlap": 0,
+      "profile_overlap": 0
+    },
+    "reference": {
+      "rows": 7815,
+      "distinct_profiles": 6345,
+      "unique_record_ids": 7815,
+      "record_id_overlap": 0,
+      "profile_overlap": 0
+    }
+  },
+  "learned_parameters": {
+    "coefficients": {
+      "numerical__age": 0.33981602727051147,
+      "numerical__capital-gain": 2.4573432211489274,
+      "numerical__capital-loss": 0.26121091089641285,
+      "numerical__hours-per-week": 0.39134598874208876,
+      "categorical__workclass_Federal-gov": 0.4784552385282204,
+      "categorical__workclass_Local-gov": -0.2175578164960306,
+      "categorical__workclass_Missing": -0.36074538995049305,
+      "categorical__workclass_Never-worked": -0.0806570407800534,
+      "categorical__workclass_Private": -0.06201151611437032,
+      "categorical__workclass_Self-emp-inc": 0.059390886810387185,
+      "categorical__workclass_Self-emp-not-inc": -0.6120002237968575,
+      "categorical__workclass_State-gov": -0.3657949480050873,
+      "categorical__workclass_Without-pay": -0.4328123218156816,
+      "categorical__education_10th": -0.930213978347736,
+      "categorical__education_11th": -0.864681217474042,
+      "categorical__education_12th": -0.4487792599327111,
+      "categorical__education_1st-4th": -1.1900889094116307,
+      "categorical__education_5th-6th": -1.0771571825665942,
+      "categorical__education_7th-8th": -1.5111201792971147,
+      "categorical__education_9th": -1.162084325835118,
+      "categorical__education_Assoc-acdm": 0.39466445754713664,
+      "categorical__education_Assoc-voc": 0.3761571534833422,
+      "categorical__education_Bachelors": 0.9908851534441832,
+      "categorical__education_Doctorate": 1.9047116696571338,
+      "categorical__education_HS-grad": -0.1722031476118571,
+      "categorical__education_Masters": 1.295780127454949,
+      "categorical__education_Preschool": -1.223492416473067,
+      "categorical__education_Prof-school": 1.8085354222892212,
+      "categorical__education_Some-college": 0.2153535014539252,
+      "categorical__marital-status_Divorced": -0.8378658387047064,
+      "categorical__marital-status_Married-AF-spouse": 1.0219161888872828,
+      "categorical__marital-status_Married-civ-spouse": 1.4495776488385532,
+      "categorical__marital-status_Married-spouse-absent": -0.5038305309132868,
+      "categorical__marital-status_Never-married": -1.2020116951274442,
+      "categorical__marital-status_Separated": -0.749505424412732,
+      "categorical__marital-status_Widowed": -0.7720134801876557,
+      "categorical__occupation_Adm-clerical": -0.05033113386854324,
+      "categorical__occupation_Armed-Forces": -0.1891951540564283,
+      "categorical__occupation_Craft-repair": 0.11832661751527207,
+      "categorical__occupation_Exec-managerial": 0.8329351962494908,
+      "categorical__occupation_Farming-fishing": -0.8467776704714924,
+      "categorical__occupation_Handlers-cleaners": -0.5142029896275607,
+      "categorical__occupation_Machine-op-inspct": -0.23810218204874756,
+      "categorical__occupation_Missing": -0.4414024307305456,
+      "categorical__occupation_Other-service": -0.8510884366633394,
+      "categorical__occupation_Priv-house-serv": -1.36364787381066,
+      "categorical__occupation_Prof-specialty": 0.5450662841274463,
+      "categorical__occupation_Protective-serv": 0.5052380827576525,
+      "categorical__occupation_Sales": 0.2905692183587638,
+      "categorical__occupation_Tech-support": 0.6365289991557446,
+      "categorical__occupation_Transport-moving": -0.027649658507015153,
+      "categorical__relationship_Husband": -0.031677852582339856,
+      "categorical__relationship_Not-in-family": 0.1408733784240131,
+      "categorical__relationship_Other-relative": -1.0138336829588777,
+      "categorical__relationship_Own-child": -0.9274816463218661,
+      "categorical__relationship_Unmarried": -0.23423400343151513,
+      "categorical__relationship_Wife": 0.4726206752505907,
+      "categorical__native-country_Cambodia": 0.9625769505106193,
+      "categorical__native-country_Canada": 0.9636229315624733,
+      "categorical__native-country_China": -0.2589809471316652,
+      "categorical__native-country_Columbia": -1.507461046546876,
+      "categorical__native-country_Cuba": 0.006835351376579461,
+      "categorical__native-country_Dominican-Republic": -0.6062831803068702,
+      "categorical__native-country_Ecuador": -0.2710094299393982,
+      "categorical__native-country_El-Salvador": -0.745207069994581,
+      "categorical__native-country_England": 0.6142408550532655,
+      "categorical__native-country_France": 0.5627681197548267,
+      "categorical__native-country_Germany": 0.16017973980500552,
+      "categorical__native-country_Greece": -0.5632154560706444,
+      "categorical__native-country_Guatemala": -0.2965043857468153,
+      "categorical__native-country_Haiti": 0.030624917959849483,
+      "categorical__native-country_Holand-Netherlands": -0.0107675761636657,
+      "categorical__native-country_Honduras": 0.03531432373423216,
+      "categorical__native-country_Hong": -0.4691117606958276,
+      "categorical__native-country_Hungary": 0.19309419540786366,
+      "categorical__native-country_India": 0.14943991707684373,
+      "categorical__native-country_Iran": 0.3232229182271946,
+      "categorical__native-country_Ireland": 0.9282484289174842,
+      "categorical__native-country_Italy": 0.3632516369944643,
+      "categorical__native-country_Jamaica": 0.06975482263362438,
+      "categorical__native-country_Japan": 0.1515785174147142,
+      "categorical__native-country_Laos": -0.3250947671381498,
+      "categorical__native-country_Mexico": -0.7386121393138302,
+      "categorical__native-country_Missing": -0.00719598199175513,
+      "categorical__native-country_Nicaragua": 0.11047271871463815,
+      "categorical__native-country_Outlying-US(Guam-USVI-etc)": -0.05154823006740061,
+      "categorical__native-country_Peru": -0.5413925057760377,
+      "categorical__native-country_Philippines": 0.5141326264978068,
+      "categorical__native-country_Poland": -0.10770837205377418,
+      "categorical__native-country_Portugal": 0.974617064670897,
+      "categorical__native-country_Puerto-Rico": -0.03289439900113034,
+      "categorical__native-country_Scotland": -0.43768063361712894,
+      "categorical__native-country_South": -0.9014987123383278,
+      "categorical__native-country_Taiwan": 0.15350059322408804,
+      "categorical__native-country_Thailand": -0.37038782260533437,
+      "categorical__native-country_Trinadad&Tobago": -0.6234665565709689,
+      "categorical__native-country_United-States": 0.23101574027513513,
+      "categorical__native-country_Vietnam": -0.590301305215291,
+      "categorical__native-country_Yugoslavia": 0.36409677685387976
+    },
+    "intercept": [
+      -2.287874495922512
+    ],
+    "classes": [
+      0,
+      1
+    ],
+    "feature_count": 99
+  },
+  "matrices": {
+    "train": {
+      "shape": [
+        31259,
+        99
+      ],
+      "format": "csr",
+      "dtype": "float64",
+      "finite": true,
+      "stored_entries": 312590,
+      "actual_nonzero": 312590,
+      "density": 0.10101010101010101,
+      "density_definition": "actual_nonzero / (rows * columns)",
+      "indices_dtype": "int32",
+      "indptr_dtype": "int32",
+      "array_bytes": {
+        "data": 2500720,
+        "indices": 1250360,
+        "indptr": 125040
+      },
+      "total_array_bytes": 3876120,
+      "equivalent_dense_float64_bytes": 24757128
+    },
+    "validation": {
+      "shape": [
+        7815,
+        99
+      ],
+      "format": "csr",
+      "dtype": "float64",
+      "finite": true,
+      "stored_entries": 78150,
+      "actual_nonzero": 78150,
+      "density": 0.10101010101010101,
+      "density_definition": "actual_nonzero / (rows * columns)",
+      "indices_dtype": "int32",
+      "indptr_dtype": "int32",
+      "array_bytes": {
+        "data": 625200,
+        "indices": 312600,
+        "indptr": 31264
+      },
+      "total_array_bytes": 969064,
+      "equivalent_dense_float64_bytes": 6189480
+    }
+  },
+  "prediction_contract": {
+    "positive_class": 1,
+    "threshold": 0.5,
+    "tie_class": 1,
+    "probability_sum_atol": 1e-12
+  },
+  "evaluation": {
+    "train": {
+      "observations": 31259,
+      "metrics": {
+        "accuracy": {
+          "value": 0.8552416903931668,
+          "status": "defined"
+        },
+        "balanced_accuracy": {
+          "value": 0.7709271150588317,
+          "status": "defined"
+        },
+        "precision": {
+          "value": 0.7398928397467122,
+          "status": "defined"
+        },
+        "recall": {
+          "value": 0.6092245989304813,
+          "status": "defined"
+        },
+        "specificity": {
+          "value": 0.932629631187182,
+          "status": "defined"
+        },
+        "f1": {
+          "value": 0.668230808710316,
+          "status": "defined"
+        },
+        "roc_auc": {
+          "value": 0.9097927203102185,
+          "status": "defined"
+        },
+        "average_precision": {
+          "value": 0.7720589434459475,
+          "status": "defined"
+        },
+        "log_loss": {
+          "value": 0.313986163654827,
+          "status": "defined"
+        },
+        "majority_class_accuracy": {
+          "value": 0.7607089158322403,
+          "status": "defined"
+        }
+      },
+      "label_order": [
+        0,
+        1
+      ],
+      "confusion_matrix": [
+        [
+          22177,
+          1602
+        ],
+        [
+          2923,
+          4557
+        ]
+      ],
+      "actual_counts": {
+        "0": 23779,
+        "1": 7480
+      },
+      "predicted_counts": {
+        "0": 25100,
+        "1": 6159
+      }
+    },
+    "validation": {
+      "observations": 7815,
+      "metrics": {
+        "accuracy": {
+          "value": 0.8464491362763915,
+          "status": "defined"
+        },
+        "balanced_accuracy": {
+          "value": 0.7552332090759653,
+          "status": "defined"
+        },
+        "precision": {
+          "value": 0.724,
+          "status": "defined"
+        },
+        "recall": {
+          "value": 0.5801282051282052,
+          "status": "defined"
+        },
+        "specificity": {
+          "value": 0.9303382130237254,
+          "status": "defined"
+        },
+        "f1": {
+          "value": 0.6441281138790036,
+          "status": "defined"
+        },
+        "roc_auc": {
+          "value": 0.9016359205184294,
+          "status": "defined"
+        },
+        "average_precision": {
+          "value": 0.759260580198894,
+          "status": "defined"
+        },
+        "log_loss": {
+          "value": 0.3249495099591848,
+          "status": "defined"
+        },
+        "majority_class_accuracy": {
+          "value": 0.7604606525911708,
+          "status": "defined"
+        }
+      },
+      "label_order": [
+        0,
+        1
+      ],
+      "confusion_matrix": [
+        [
+          5529,
+          414
+        ],
+        [
+          786,
+          1086
+        ]
+      ],
+      "actual_counts": {
+        "0": 5943,
+        "1": 1872
+      },
+      "predicted_counts": {
+        "0": 6315,
+        "1": 1500
+      }
+    },
+    "interpretation": {
+      "train": "in-sample diagnostics",
+      "validation": "primary out-of-sample baseline"
+    }
+  },
+  "alignment": {
+    "train": {
+      "observations_preserved": true,
+      "record_order_verified": true,
+      "target_aligned": true,
+      "sensitive_aligned": true,
+      "provenance_aligned": true,
+      "frame_unchanged": true
+    },
+    "validation": {
+      "observations_preserved": true,
+      "record_order_verified": true,
+      "target_aligned": true,
+      "sensitive_aligned": true,
+      "provenance_aligned": true,
+      "frame_unchanged": true
+    }
+  },
+  "artefact": {
+    "path": "artifacts/models/baseline_logistic_regression.joblib",
+    "sha256": "7eae8ef96620b88f90a9d0bd8ec8ee90bf4cff36555f42ed6fe88f2526f44dbd",
+    "bytes": 1647,
+    "reload": {
+      "fitted_state_exact": true,
+      "training_predictions_exact": true,
+      "validation_predictions_exact": true
+    }
+  },
+  "verification": {
+    "input_integrity": true,
+    "preprocessing_reused": true,
+    "fitted_contract": true,
+    "partition_disjoint": true,
+    "warning_scope": "Load through staged model reload. Fit warnings are separate.",
+    "runtime_warnings": []
+  },
+  "limitations": [
+    "Use trusted local Joblib files and compatible dependency versions.",
+    "Caller authorization governs partition access.",
+    "Publication assumes stable filesystem paths and is not crash-atomic. Cleanup can fail.",
+    "Validation measures out-of-sample performance for development. Protected test is reserved.",
+    "Structural validation does not establish the model training provenance."
+  ]
+}

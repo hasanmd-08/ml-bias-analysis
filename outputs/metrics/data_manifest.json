@@ -1,0 +1,79 @@
+{
+  "manifest_version": "1.0",
+  "generated_at_utc": "2026-12-01T08:55:28+00:00",
+  "acquisition_date_utc": "2026-12-01",
+  "stage": "S04",
+  "task": "MIN-TASK-004",
+  "dataset": {
+    "name": "UCI Adult Income (Census Income)",
+    "dataset_page_url": "https://archive.ics.uci.edu/dataset/2/adult",
+    "archive_url": "https://archive.ics.uci.edu/static/public/2/adult.zip",
+    "license": "CC BY 4.0",
+    "attribution": "Dua, D. and Graff, C. (2019). UCI Machine Learning Repository: Adult Data Set. University of California, Irvine, School of Information and Computer Sciences.",
+    "citation": "Kohavi, R. (1996). Scaling Up the Accuracy of Naive-Bayes Classifiers: a Decision-Tree Hybrid. Proceedings of the Second International Conference on Knowledge Discovery and Data Mining."
+  },
+  "archive": {
+    "url": "https://archive.ics.uci.edu/static/public/2/adult.zip",
+    "sha256": "7537312dd56c2b98035880805ce99e68183a30ee468aa5329d6df0fbb3cc21bb",
+    "bytes": 620237,
+    "members": [
+      "adult.data",
+      "adult.test",
+      "adult.names"
+    ]
+  },
+  "files": {
+    "adult.data": {
+      "relative_path": "data/raw/adult.data",
+      "role": "train",
+      "bytes": 3974305,
+      "sha256": "5b00264637dbfec36bdeaab5676b0b309ff9eb788d63554ca0a249491c86603d",
+      "expected_records": 32561,
+      "observed_records": 32561,
+      "has_header_line": false
+    },
+    "adult.test": {
+      "relative_path": "data/raw/adult.test",
+      "role": "test",
+      "bytes": 2003153,
+      "sha256": "a2a9044bc167a35b2361efbabec64e89d69ce82d9790d2980119aac5fd7e9c05",
+      "expected_records": 16281,
+      "observed_records": 16281,
+      "has_header_line": true
+    },
+    "adult.names": {
+      "relative_path": "data/raw/adult.names",
+      "role": "documentation",
+      "bytes": 5229,
+      "sha256": "c248284c0b5de30c9e1958d6cdd168a34a654758b620e68f46aefa83fc0a576a",
+      "expected_records": null,
+      "observed_records": null,
+      "has_header_line": false
+    }
+  },
+  "record_counts": {
+    "adult.data": 32561,
+    "adult.test": 16281,
+    "combined": 48842,
+    "expected_combined": 48842
+  },
+  "checksum_statement": "SHA-256 values were computed locally from the extracted files. They are reproducibility fingerprints for this project and are NOT independently verified publisher checksums.",
+  "attribution_statement": "UCI Adult Income (Census Income) is distributed by the UCI Machine Learning Repository under the CC BY 4.0 licence. Source: https://archive.ics.uci.edu/dataset/2/adult",
+  "extraction": {
+    "members_written": [
+      "adult.data",
+      "adult.names",
+      "adult.test"
+    ],
+    "members_ignored": [
+      "Index",
+      "old.adult.names"
+    ],
+    "raw_files_modified": false
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "pandas_version": "2.2.3",
+    "platform": "Windows-10-10.0.19045-SP0"
+  }
+}

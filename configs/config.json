@@ -1,0 +1,285 @@
+{
+  "project": {
+    "name": "Analyzing Bias in a Machine Learning Model",
+    "stakeholder": "SmartED Innovations",
+    "stage": "S04",
+    "task": "MIN-TASK-004",
+    "scope": "S04.3 Dataset Acquisition and Integrity Validation"
+  },
+  "random_seed": 42,
+  "dataset": {
+    "name": "UCI Adult Income (Census Income)",
+    "dataset_page_url": "https://archive.ics.uci.edu/dataset/2/adult",
+    "archive_url": "https://archive.ics.uci.edu/static/public/2/adult.zip",
+    "license": "CC BY 4.0",
+    "attribution": "Dua, D. and Graff, C. (2019). UCI Machine Learning Repository: Adult Data Set. University of California, Irvine, School of Information and Computer Sciences.",
+    "citation": "Kohavi, R. (1996). Scaling Up the Accuracy of Naive-Bayes Classifiers: a Decision-Tree Hybrid. Proceedings of the Second International Conference on Knowledge Discovery and Data Mining.",
+    "archive_members": [
+      "adult.data",
+      "adult.test",
+      "adult.names"
+    ],
+    "files": {
+      "adult.data": {
+        "raw_path": "data/raw/adult.data",
+        "role": "train",
+        "has_header_line": false,
+        "expected_records": 32561
+      },
+      "adult.test": {
+        "raw_path": "data/raw/adult.test",
+        "role": "test",
+        "has_header_line": true,
+        "header_line_values": [
+          "|1x3 Cross validator"
+        ],
+        "expected_records": 16281
+      },
+      "adult.names": {
+        "raw_path": "data/raw/adult.names",
+        "role": "documentation",
+        "expected_records": null
+      }
+    },
+    "expected_combined_records": 48842
+  },
+  "parsing": {
+    "delimiter": ",",
+    "encoding": "utf-8",
+    "skip_initial_space": true,
+    "missing_value_markers": [
+      "?"
+    ],
+    "strip_whitespace": true,
+    "target_label_period_suffix": "."
+  },
+  "schema": {
+    "columns": [
+      "age",
+      "workclass",
+      "fnlwgt",
+      "education",
+      "education-num",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week",
+      "native-country",
+      "income"
+    ],
+    "numerical_columns": [
+      "age",
+      "fnlwgt",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week"
+    ],
+    "categorical_columns": [
+      "workclass",
+      "education",
+      "marital-status",
+      "occupation",
+      "relationship",
+      "race",
+      "sex",
+      "native-country",
+      "income"
+    ],
+    "numerical_ranges": {
+      "age": { "min": 1, "max": 120 },
+      "fnlwgt": { "min": 1, "max": 5000000 },
+      "education-num": { "min": 1, "max": 16 },
+      "capital-gain": { "min": 0, "max": 100000 },
+      "capital-loss": { "min": 0, "max": 5000 },
+      "hours-per-week": { "min": 1, "max": 168 }
+    },
+    "categorical_domains": {
+      "workclass": [
+        "Federal-gov",
+        "Local-gov",
+        "Never-worked",
+        "Private",
+        "Self-emp-inc",
+        "Self-emp-not-inc",
+        "State-gov",
+        "Without-pay"
+      ],
+      "education": [
+        "10th",
+        "11th",
+        "12th",
+        "1st-4th",
+        "5th-6th",
+        "7th-8th",
+        "9th",
+        "Assoc-acdm",
+        "Assoc-voc",
+        "Bachelors",
+        "Doctorate",
+        "HS-grad",
+        "Masters",
+        "Preschool",
+        "Prof-school",
+        "Some-college"
+      ],
+      "marital-status": [
+        "Divorced",
+        "Married-AF-spouse",
+        "Married-civ-spouse",
+        "Married-spouse-absent",
+        "Never-married",
+        "Separated",
+        "Widowed"
+      ],
+      "occupation": [
+        "Adm-clerical",
+        "Armed-Forces",
+        "Craft-repair",
+        "Exec-managerial",
+        "Farming-fishing",
+        "Handlers-cleaners",
+        "Machine-op-inspct",
+        "Other-service",
+        "Priv-house-serv",
+        "Prof-specialty",
+        "Protective-serv",
+        "Sales",
+        "Tech-support",
+        "Transport-moving"
+      ],
+      "relationship": [
+        "Husband",
+        "Not-in-family",
+        "Other-relative",
+        "Own-child",
+        "Unmarried",
+        "Wife"
+      ],
+      "race": [
+        "Amer-Indian-Eskimo",
+        "Asian-Pac-Islander",
+        "Black",
+        "Other",
+        "White"
+      ],
+      "sex": [
+        "Female",
+        "Male"
+      ],
+      "native-country": [
+        "Cambodia",
+        "Canada",
+        "China",
+        "Columbia",
+        "Cuba",
+        "Dominican-Republic",
+        "Ecuador",
+        "El-Salvador",
+        "England",
+        "France",
+        "Germany",
+        "Greece",
+        "Guatemala",
+        "Haiti",
+        "Holand-Netherlands",
+        "Honduras",
+        "Hong",
+        "Hungary",
+        "India",
+        "Iran",
+        "Ireland",
+        "Italy",
+        "Jamaica",
+        "Japan",
+        "Laos",
+        "Mexico",
+        "Nicaragua",
+        "Outlying-US(Guam-USVI-etc)",
+        "Peru",
+        "Philippines",
+        "Poland",
+        "Portugal",
+        "Puerto-Rico",
+        "Scotland",
+        "South",
+        "Taiwan",
+        "Thailand",
+        "Trinadad&Tobago",
+        "United-States",
+        "Vietnam",
+        "Yugoslavia"
+      ]
+    }
+  },
+  "target": {
+    "column": "income",
+    "positive_label": ">50K",
+    "negative_label": "<=50K",
+    "positive_definition": "Annual income greater than 50,000 USD",
+    "mapping": {
+      ">50K": 1,
+      "<=50K": 0
+    },
+    "encoded_dtype": "int8"
+  },
+  "sensitive_attributes": {
+    "primary": "sex",
+    "secondary": "race",
+    "must_be_complete": true,
+    "domains": {
+      "sex": [
+        "Female",
+        "Male"
+      ],
+      "race": [
+        "Amer-Indian-Eskimo",
+        "Asian-Pac-Islander",
+        "Black",
+        "Other",
+        "White"
+      ]
+    }
+  },
+  "excluded_predictors": [
+    "sex",
+    "race",
+    "fnlwgt",
+    "education-num"
+  ],
+  "exclusion_rationale": {
+    "sex": "Primary sensitive attribute; retained for fairness analysis only.",
+    "race": "Secondary sensitive attribute; retained for fairness analysis only.",
+    "fnlwgt": "Census sampling weight, not an individual-level property.",
+    "education-num": "Duplicate encoding of education; retains redundant signal."
+  },
+  "split": {
+    "strategy": "group_aware_by_predictor_profile",
+    "proportions": {
+      "train": 0.64,
+      "validation": 0.16,
+      "protected_test": 0.2
+    },
+    "proportion_sums_to_one": true,
+    "group_definition": "identical values across the ten approved model predictors, missing values treated as equal",
+    "status": "defined_not_executed",
+    "note": "Partitioning is approved for S04.4 only; MIN-TASK-004 must not create partitions."
+  },
+  "paths": {
+    "repo_root": ".",
+    "raw_dir": "data/raw",
+    "processed_dir": "data/processed",
+    "metrics_dir": "outputs/metrics",
+    "figures_dir": "outputs/figures",
+    "splits_dir": "artifacts/splits",
+    "models_dir": "artifacts/models",
+    "reports_dir": "reports",
+    "config": "configs/config.json",
+    "data_manifest": "outputs/metrics/data_manifest.json",
+    "data_quality_report": "outputs/metrics/data_quality_report.json"
+  }
+}

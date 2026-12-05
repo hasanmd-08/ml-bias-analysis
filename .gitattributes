@@ -1,0 +1,10 @@
+# Preserve byte-level reproducibility for source and JSON artefacts.
+*.py text eol=lf
+*.json text eol=lf
+
+# Preserve the accepted checkout bytes of these fingerprinted deliverables.
+/outputs/reports/monitoring_dashboard.html text eol=lf
+/outputs/reports/final_showcase_dashboard.html text eol=lf
+/requirements-lock.txt text eol=crlf
+
+/docs/Hasan_Mohamed_Analyzing_Bias_Project_Report.pdf binary

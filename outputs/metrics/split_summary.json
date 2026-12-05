@@ -1,0 +1,487 @@
+{
+  "version": 2,
+  "algorithm_version": "2.1",
+  "status": "frozen",
+  "seed": 42,
+  "proportions": {
+    "train": 0.64,
+    "validation": 0.16,
+    "protected_test": 0.2
+  },
+  "objective_weights": {
+    "size": 0.25,
+    "target": 0.1,
+    "sex": 0.075,
+    "race": 0.075,
+    "sex_target": 0.15,
+    "race_target": 0.1,
+    "profile_count": 0.15,
+    "group_size_band": 0.1
+  },
+  "target_sizes": {
+    "train": 31259,
+    "validation": 7815,
+    "protected_test": 9768
+  },
+  "group_size_bands": [
+    "1",
+    "2",
+    "3-5",
+    "6-10",
+    "11+"
+  ],
+  "allocation_strategy": "exact-size quotas with singleton reconciliation and running proportional targets",
+  "protected_test_policy": "Aggregate integrity and balance only until final evaluation.",
+  "inputs": {
+    "configs/config.json": {
+      "sha256": "fdd02a2c6d7fee92b51e192cc78bbd14847746341b2cc0ec97d8be4fd9f99e86",
+      "bytes": 7145
+    },
+    "outputs/metrics/data_manifest.json": {
+      "sha256": "2fa17bea7ac1a0218a6d527d6322608e6e9a69754ed62323f89a2d6a9a9013d0",
+      "bytes": 2869
+    },
+    "src/data_loader.py": {
+      "sha256": "809609fe6b49347d61616abdf1b2c3dd9e238efd2e9652aa94e2efb9a597b0f8",
+      "bytes": 73372
+    },
+    "src/splitter.py": {
+      "sha256": "d73839ce6d0394b39d0b1afdb1f44feaecab70c4f7b98ca02a1b9f1ece4624f9",
+      "bytes": 8279
+    },
+    "src/split_persistence.py": {
+      "sha256": "bacaf34d22e034d701b30d68593f952dbef3b1415ccb469f808a2b96ec111f34",
+      "bytes": 9184
+    },
+    "src/splitter_v21.py": {
+      "sha256": "dded9294fe565b8e033045233d5b3e3d589febc2bb7f03571af527943f2501a3",
+      "bytes": 10563
+    },
+    "src/split_persistence_v21.py": {
+      "sha256": "7adb1db6c525eb5319ad4a6ff81d777cd0d25a0fbba055280a278c308c0c2135",
+      "bytes": 8036
+    }
+  },
+  "artefacts": {
+    "data/processed/train.csv": {
+      "sha256": "78a0d54684ab204f6b28627d3f03de3b00a01a2f982bb79c1b922ea237689c44",
+      "bytes": 4335954
+    },
+    "data/processed/validation.csv": {
+      "sha256": "dd114a24e7472549d794612997946a9661a92b6eb7589b7e5f94d9d96b1609a3",
+      "bytes": 1084725
+    },
+    "data/processed/test.csv": {
+      "sha256": "feb247b9f64c436d662c991de6c1828e3b7a7c497858689754d221fd3c116a70",
+      "bytes": 1354379
+    },
+    "artifacts/splits/split_indices.json": {
+      "sha256": "c650b84054acfa9c629259c3b3c051c3851570459f75b55a500c3e625ac8dae3",
+      "bytes": 4398692
+    }
+  },
+  "assignment_sha256": "cfc6c9123969129697759538a5e7e236df545d729b2caf6fe66d4f7c3a81b94d",
+  "balance": {
+    "overall": {
+      "records": 48842,
+      "target": {
+        "0": 37155,
+        "1": 11687
+      },
+      "sex": {
+        "Male": 32650,
+        "Female": 16192
+      },
+      "sex_target": {
+        "Female": {
+          "0": 14423,
+          "1": 1769
+        },
+        "Male": {
+          "0": 22732,
+          "1": 9918
+        }
+      },
+      "race": {
+        "White": 41762,
+        "Black": 4685,
+        "Asian-Pac-Islander": 1519,
+        "Amer-Indian-Eskimo": 470,
+        "Other": 406
+      },
+      "race_target": {
+        "Amer-Indian-Eskimo": {
+          "0": 415,
+          "1": 55
+        },
+        "Asian-Pac-Islander": {
+          "0": 1110,
+          "1": 409
+        },
+        "Black": {
+          "0": 4119,
+          "1": 566
+        },
+        "Other": {
+          "0": 356,
+          "1": 50
+        },
+        "White": {
+          "0": 31155,
+          "1": 10607
+        }
+      },
+      "distinct_profiles": 39236,
+      "excess_repetitions": 9606,
+      "profile_diversity_pct": 80.33250071659637,
+      "band_group_counts": {
+        "1": 34867,
+        "2": 2551,
+        "3-5": 1403,
+        "6-10": 318,
+        "11+": 97
+      },
+      "band_group_pct": {
+        "1": 88.86481802426343,
+        "2": 6.501682128657356,
+        "3-5": 3.575797736772352,
+        "6-10": 0.8104801712712815,
+        "11+": 0.24722193903557957
+      },
+      "band_record_counts": {
+        "1": 34867,
+        "2": 5102,
+        "3-5": 4966,
+        "6-10": 2346,
+        "11+": 1561
+      },
+      "band_record_pct": {
+        "1": 71.38733057614348,
+        "2": 10.445927685188977,
+        "3-5": 10.167478809221572,
+        "6-10": 4.803243110437738,
+        "11+": 3.1960198190082307
+      }
+    },
+    "partitions": {
+      "train": {
+        "records": 31259,
+        "target": {
+          "0": 23779,
+          "1": 7480
+        },
+        "sex": {
+          "Male": 20896,
+          "Female": 10363
+        },
+        "sex_target": {
+          "Female": {
+            "0": 9231,
+            "1": 1132
+          },
+          "Male": {
+            "0": 14548,
+            "1": 6348
+          }
+        },
+        "race": {
+          "White": 26727,
+          "Black": 2999,
+          "Asian-Pac-Islander": 973,
+          "Amer-Indian-Eskimo": 300,
+          "Other": 260
+        },
+        "race_target": {
+          "Amer-Indian-Eskimo": {
+            "0": 265,
+            "1": 35
+          },
+          "Asian-Pac-Islander": {
+            "0": 710,
+            "1": 263
+          },
+          "Black": {
+            "0": 2637,
+            "1": 362
+          },
+          "Other": {
+            "0": 228,
+            "1": 32
+          },
+          "White": {
+            "0": 19939,
+            "1": 6788
+          }
+        },
+        "sex_target_supported_max_deviation_pp": 0.002297090352222142,
+        "race_target_supported_max_deviation_pp": 0.10419577438772976,
+        "deviations_pp": {
+          "size": 0.00024569018468412196,
+          "target": 0.0009318474299249146,
+          "sex": 0.0002566231974725497,
+          "race": 0.0026752870088442293,
+          "sex_target": 0.002297090352222142,
+          "race_target": 0.10419577438772976,
+          "profile_diversity": 0.05801976710982615,
+          "group_size_band": 0.011352914471856934
+        },
+        "distinct_profiles": 25093,
+        "excess_repetitions": 6166,
+        "profile_diversity_pct": 80.27448094948655,
+        "band_group_counts": {
+          "1": 22296,
+          "2": 1633,
+          "3-5": 898,
+          "6-10": 204,
+          "11+": 62
+        },
+        "band_group_pct": {
+          "1": 88.85346510979157,
+          "2": 6.507791017415215,
+          "3-5": 3.578687283306101,
+          "6-10": 0.8129757302833459,
+          "11+": 0.247080859203762
+        },
+        "band_record_counts": {
+          "1": 22296,
+          "2": 3266,
+          "3-5": 3178,
+          "6-10": 1506,
+          "11+": 1013
+        },
+        "band_record_pct": {
+          "1": 71.32665792251831,
+          "2": 10.448190921014747,
+          "3-5": 10.166671998464443,
+          "6-10": 4.817812470008637,
+          "11+": 3.240666687993858
+        }
+      },
+      "validation": {
+        "records": 7815,
+        "target": {
+          "0": 5943,
+          "1": 1872
+        },
+        "sex": {
+          "Male": 5222,
+          "Female": 2593
+        },
+        "sex_target": {
+          "Female": {
+            "0": 2309,
+            "1": 284
+          },
+          "Male": {
+            "0": 3634,
+            "1": 1588
+          }
+        },
+        "race": {
+          "White": 6680,
+          "Black": 750,
+          "Asian-Pac-Islander": 243,
+          "Amer-Indian-Eskimo": 77,
+          "Other": 65
+        },
+        "race_target": {
+          "Amer-Indian-Eskimo": {
+            "0": 68,
+            "1": 9
+          },
+          "Asian-Pac-Islander": {
+            "0": 178,
+            "1": 65
+          },
+          "Black": {
+            "0": 659,
+            "1": 91
+          },
+          "Other": {
+            "0": 57,
+            "1": 8
+          },
+          "White": {
+            "0": 4981,
+            "1": 1699
+          }
+        },
+        "sex_target_supported_max_deviation_pp": 0.033081854775090846,
+        "race_target_supported_max_deviation_pp": 0.17663775984308572,
+        "deviations_pp": {
+          "size": 0.0005732770975797052,
+          "target": 0.025758171536864438,
+          "sex": 0.027986883843375665,
+          "race": 0.02763163124109269,
+          "sex_target": 0.033081854775090846,
+          "race_target": 0.17663775984308572,
+          "profile_diversity": 0.8575184772615927,
+          "group_size_band": 0.1816752775490187
+        },
+        "distinct_profiles": 6345,
+        "excess_repetitions": 1470,
+        "profile_diversity_pct": 81.19001919385796,
+        "band_group_counts": {
+          "1": 5650,
+          "2": 408,
+          "3-5": 224,
+          "6-10": 50,
+          "11+": 13
+        },
+        "band_group_pct": {
+          "1": 89.04649330181245,
+          "2": 6.430260047281324,
+          "3-5": 3.530338849487786,
+          "6-10": 0.7880220646178093,
+          "11+": 0.2048857368006304
+        },
+        "band_record_counts": {
+          "1": 5650,
+          "2": 816,
+          "3-5": 793,
+          "6-10": 369,
+          "11+": 187
+        },
+        "band_record_pct": {
+          "1": 72.29686500319897,
+          "2": 10.441458733205375,
+          "3-5": 10.147152911068458,
+          "6-10": 4.721689059500959,
+          "11+": 2.3928342930262314
+        }
+      },
+      "protected_test": {
+        "records": 9768,
+        "target": {
+          "0": 7433,
+          "1": 2335
+        },
+        "sex": {
+          "Male": 6532,
+          "Female": 3236
+        },
+        "sex_target": {
+          "Female": {
+            "0": 2883,
+            "1": 353
+          },
+          "Male": {
+            "0": 4550,
+            "1": 1982
+          }
+        },
+        "race": {
+          "White": 8355,
+          "Black": 936,
+          "Asian-Pac-Islander": 303,
+          "Amer-Indian-Eskimo": 93,
+          "Other": 81
+        },
+        "race_target": {
+          "Amer-Indian-Eskimo": {
+            "0": 82,
+            "1": 11
+          },
+          "Asian-Pac-Islander": {
+            "0": 222,
+            "1": 81
+          },
+          "Black": {
+            "0": 823,
+            "1": 113
+          },
+          "Other": {
+            "0": 71,
+            "1": 10
+          },
+          "White": {
+            "0": 6235,
+            "1": 2120
+          }
+        },
+        "sex_target_supported_max_deviation_pp": 0.033795689778862936,
+        "race_target_supported_max_deviation_pp": 0.1929356859319924,
+        "deviations_pp": {
+          "size": 0.0008189672822567218,
+          "target": 0.023590164759649923,
+          "sex": 0.02321245718322018,
+          "race": 0.030118930348237427,
+          "sex_target": 0.033795689778862936,
+          "race_target": 0.1929356859319924,
+          "profile_diversity": 0.5003958844915388,
+          "group_size_band": 0.11129147899541181
+        },
+        "distinct_profiles": 7798,
+        "excess_repetitions": 1970,
+        "profile_diversity_pct": 79.83210483210483,
+        "band_group_counts": {
+          "1": 6921,
+          "2": 510,
+          "3-5": 281,
+          "6-10": 64,
+          "11+": 22
+        },
+        "band_group_pct": {
+          "1": 88.75352654526802,
+          "2": 6.540138497050526,
+          "3-5": 3.6034880738650936,
+          "6-10": 0.820723262374968,
+          "11+": 0.28212362144139524
+        },
+        "band_record_counts": {
+          "1": 6921,
+          "2": 1020,
+          "3-5": 995,
+          "6-10": 471,
+          "11+": 361
+        },
+        "band_record_pct": {
+          "1": 70.85380835380835,
+          "2": 10.442260442260443,
+          "3-5": 10.186322686322686,
+          "6-10": 4.821867321867322,
+          "11+": 3.6957411957411956
+        }
+      }
+    },
+    "tolerances_pp": {
+      "size": 0.5,
+      "target": 1.0,
+      "sex": 1.0,
+      "race": 1.0,
+      "sex_target": 2.0,
+      "race_target": 3.0,
+      "profile_diversity": 2.0,
+      "group_size_band": 2.0
+    },
+    "minimum_class_support_heuristic": 10,
+    "low_support_flags": [
+      {
+        "partition": "validation",
+        "attribute": "race",
+        "group": "Amer-Indian-Eskimo",
+        "counts": {
+          "0": 68,
+          "1": 9
+        }
+      },
+      {
+        "partition": "validation",
+        "attribute": "race",
+        "group": "Other",
+        "counts": {
+          "0": 57,
+          "1": 8
+        }
+      }
+    ],
+    "failures": [],
+    "passed": true
+  },
+  "integrity": {
+    "record_coverage": true,
+    "profile_isolation": true,
+    "csv_roundtrip": true,
+    "repeatability_after_shuffle": true
+  }
+}
